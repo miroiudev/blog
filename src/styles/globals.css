@@ -1,26 +1,44 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "./theme/light.css";
+@import "./cursors.css";
+@import "./utilities.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-focus: var(--focus);
+  --color-yellow: var(--yellow);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-mint: var(--mint);
+  --color-blue: var(--blue);
+  --color-peach: var(--peach);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 981px;
+}
+
+@custom-variant touch {
+  @media (max-width: 760px) or (pointer: coarse) {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    @apply bg-paper font-sans text-[17px]/normal font-medium text-ink;
+  }
+
+  ::selection {
+    @apply bg-pink text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-4 outline-offset-4 outline-focus;
+  }
 }

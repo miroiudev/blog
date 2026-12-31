@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+
+  --ink: #191816;
+  --paper: #fffaf1;
+  --surface: #fffdf8;
+  --focus: #e94b8a;
+
+  --yellow: #ffda50;
+  --pink: #ff96c9;
+  --purple: #b6a4ff;
+  --mint: #83ecc0;
+  --blue: #97cbff;
+  --peach: #ffad89;
+}

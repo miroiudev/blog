@@ -1,0 +1,27 @@
+@media (any-pointer: fine) and (forced-colors: none) {
+  @layer base {
+    html {
+      cursor:
+        url("/cursors/arrow.svg") 2 2,
+        auto;
+    }
+
+    :where(p, h1, h2, h3, small, code, pre, blockquote, input, textarea) {
+      cursor:
+        url("/cursors/text.svg") 16 16,
+        text;
+    }
+
+    a,
+    button,
+    summary {
+      cursor:
+        url("/cursors/pointer.svg") 13 2,
+        pointer;
+    }
+
+    :is(a, button, summary) * {
+      cursor: inherit;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@utility page-container {
+  width: 90%;
+  margin-inline: auto;
+
+  @variant lg {
+    width: min(86%, 1180px);
+  }
+}
