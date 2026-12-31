@@ -1,0 +1,38 @@
+@theme {
+  --ease-letter: cubic-bezier(0.15, 1.55, 0.5, 1);
+}
+
+@utility envelope-flap {
+  @apply origin-[50%_8px];
+
+  @variant motion-safe {
+    transition: scale 130ms ease-in 130ms;
+
+    @variant group-engaged {
+      @apply scale-y-0 delay-0;
+    }
+  }
+}
+
+@utility envelope-flap-open {
+  @apply origin-[50%_8px] scale-y-0;
+
+  @variant motion-safe {
+    transition: scale 130ms ease-in;
+
+    @variant group-engaged {
+      @apply scale-y-100 delay-120;
+    }
+  }
+}
+
+@utility envelope-letter {
+  @variant motion-safe {
+    transition: translate 200ms ease;
+
+    @variant group-engaged {
+      @apply -translate-y-2.5;
+      transition: translate 260ms var(--ease-letter) 210ms;
+    }
+  }
+}

@@ -2,6 +2,8 @@
 @import "./theme/light.css";
 @import "./cursors.css";
 @import "./utilities.css";
+@import "./animations/mascot.css";
+@import "./animations/envelope.css";
 
 @theme inline {
   --font-sans: var(--font-dm-sans), Arial, sans-serif;
@@ -25,6 +27,12 @@
 
 @custom-variant touch {
   @media (max-width: 760px) or (pointer: coarse) {
+    @slot;
+  }
+}
+
+@custom-variant group-engaged {
+  &:is(:where(.group):is(:hover, :focus-visible, :active) *) {
     @slot;
   }
 }

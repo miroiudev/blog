@@ -1,0 +1,64 @@
+@theme {
+  --ease-wink: cubic-bezier(0.2, 1.55, 0.45, 1);
+}
+
+@utility mascot-eye {
+  @apply origin-center transform-fill;
+
+  @variant group-engaged {
+    @apply opacity-0;
+  }
+
+  @variant motion-safe {
+    transition:
+      scale 260ms var(--ease-wink),
+      opacity 120ms;
+
+    @variant group-engaged {
+      @apply scale-y-10;
+    }
+  }
+}
+
+@utility mascot-wink {
+  @apply origin-center opacity-0 transform-fill;
+
+  @variant group-engaged {
+    @apply opacity-100;
+  }
+
+  @variant motion-safe {
+    @apply scale-y-10;
+    transition:
+      scale 260ms var(--ease-wink),
+      opacity 120ms;
+
+    @variant group-engaged {
+      @apply scale-y-100;
+    }
+  }
+}
+
+@utility mascot-smile {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    transition: scale 260ms var(--ease-wink);
+
+    @variant group-engaged {
+      @apply scale-x-130 scale-y-140;
+    }
+  }
+}
+
+@utility mascot-cheeks {
+  @apply opacity-0;
+
+  @variant group-engaged {
+    @apply opacity-100;
+  }
+
+  @variant motion-safe {
+    transition: opacity 120ms;
+  }
+}
