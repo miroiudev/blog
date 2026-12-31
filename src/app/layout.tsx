@@ -9,6 +9,12 @@ const dmSans = localFont({
   variable: "--font-dm-sans",
 });
 
+const bricolage = localFont({
+  src: "../assets/fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
+});
+
 export const metadata: Metadata = {
   title: "Gabriel Miroiu | Fullstack Developer",
   description: "Gabriel Miroiu’s blog and developer portfolio.",
@@ -16,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang="en" className={`${dmSans.variable} ${bricolage.variable}`}>
       <body>
         <Navbar />
         <main>{children}</main>
