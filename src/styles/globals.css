@@ -4,6 +4,8 @@
 @import "./utilities.css";
 @import "./animations/mascot.css";
 @import "./animations/envelope.css";
+@import "./animations/wave.css";
+@import "./animations/sparkle.css";
 
 @theme inline {
   --font-sans: var(--font-dm-sans), Arial, sans-serif;

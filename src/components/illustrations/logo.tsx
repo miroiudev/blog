@@ -1,5 +1,4 @@
-const MARK_PATH =
-  "M8 83V19Q8 13 14 13H29Q33 13 35 17L48 39L61 17Q63 13 67 13H82Q88 13 88 19V83Q88 87 84 87H66Q62 87 62 83V64L52 79Q48 85 44 79L34 64V83Q34 87 30 87H12Q8 87 8 83Z";
+import { MARK_PATH } from "./mark-path";
 
 const WORDMARK_GLYPHS = [
   {
@@ -44,7 +43,7 @@ const WORDMARK_GLYPHS = [
   },
 ];
 
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 440 104" aria-hidden className={className}>
       <g transform="rotate(-7 50 50)">

@@ -1,0 +1,18 @@
+@theme {
+  --animate-wave: wave 1.15s ease-in-out;
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: none;
+    }
+    18%,
+    58% {
+      transform: rotate(-15deg);
+    }
+    38%,
+    78% {
+      transform: rotate(12deg);
+    }
+  }
+}
