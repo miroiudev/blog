@@ -11,9 +11,10 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   return (
-    <header className="border-b-[2.5px] border-ink">
+    <header className="print:hidden border-b-[2.5px] border-ink">
       <div className="page-container flex items-center justify-between gap-5 max-md:flex-wrap max-md:gap-x-1.25 max-md:py-4 md:h-23 touch:gap-y-1.5 touch:pb-1.75">
         <Link
+          id="home-link"
           href="/"
           aria-label="miroiu.dev — Blog"
           className="group touch:inline-flex touch:min-h-11 touch:items-center"
