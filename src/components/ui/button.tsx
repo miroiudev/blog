@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
+import { cn } from "@miroiu.dev/utils/cn";
 
 export const buttonVariants = cva([
   "relative flex w-fit items-center rounded-[10px] border-[2.5px] border-ink bg-yellow px-[22px] py-[11px] font-[850] touch:min-h-11",
@@ -15,6 +16,10 @@ type ButtonProps = ComponentProps<"button"> &
 
 export function Button({ className, type = "button", ...props }: ButtonProps) {
   return (
-    <button type={type} className={buttonVariants({ className })} {...props} />
+    <button
+      type={type}
+      className={cn(buttonVariants(), className)}
+      {...props}
+    />
   );
 }

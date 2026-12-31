@@ -1,9 +1,11 @@
-export function Envelope({ className = "" }: { className?: string }) {
+import { cn } from "@miroiu.dev/utils/cn";
+
+export function Envelope({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 32 32"
       aria-hidden
-      className={`fill-paper stroke-current ${className}`}
+      className={cn("fill-paper stroke-current", className)}
       strokeWidth={2.25}
       strokeLinecap="round"
       strokeLinejoin="round"
