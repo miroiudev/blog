@@ -1,22 +1,6 @@
 import { cn } from "@miroiu.dev/utils/cn";
 import { AstronautHelmet } from "./astronaut-helmet";
-
-const FOUR_PATH =
-  "M87 1H150L67 125H116V86H169V125H193V173H169V217H113V173H1V130Z";
-
-interface FourProps {
-  transform: string;
-  className: string;
-}
-
-function Four({ transform, className }: FourProps) {
-  return (
-    <g transform={transform}>
-      <path d={FOUR_PATH} transform="translate(6 7)" className="fill-current" />
-      <path d={FOUR_PATH} className={className} />
-    </g>
-  );
-}
+import { Digit } from "./digit";
 
 interface TwinkleProps {
   transform: string;
@@ -112,11 +96,13 @@ export function LostInOrbit({ className }: LostInOrbitProps) {
         strokeWidth={4}
       />
 
-      <Four
+      <Digit
+        value={4}
         transform="translate(121 69) rotate(-7 96 109)"
         className="fill-pink"
       />
-      <Four
+      <Digit
+        value={4}
         transform="translate(485 64) rotate(7 96 109)"
         className="fill-purple"
       />
