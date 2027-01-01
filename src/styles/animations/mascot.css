@@ -62,3 +62,53 @@
     transition: opacity 120ms;
   }
 }
+
+@keyframes mascot-eye-close {
+  0%,
+  18%,
+  86%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  35%,
+  68% {
+    opacity: 0;
+    scale: 1 0.1;
+  }
+}
+
+@keyframes mascot-wink-open {
+  0%,
+  23%,
+  82%,
+  100% {
+    opacity: 0;
+    scale: 1 0.1;
+  }
+  38%,
+  65% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@utility mascot-eye-once {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: mascot-eye-close 700ms ease;
+    }
+  }
+}
+
+@utility mascot-wink-once {
+  @apply origin-center opacity-0 transform-fill;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: mascot-wink-open 700ms ease;
+    }
+  }
+}

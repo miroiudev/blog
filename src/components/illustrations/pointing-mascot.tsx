@@ -1,6 +1,5 @@
 import { cn } from "@miroiu.dev/utils/cn";
-import { MARK_PATH } from "./mark-path";
-import { MascotFace } from "./mascot-face";
+import { MascotHead } from "./mascot-head";
 import { MascotLimbs } from "./mascot-limbs";
 
 const GESTURE =
@@ -30,12 +29,8 @@ export function PointingMascot({ className }: PointingMascotProps) {
       <MascotLimbs />
       <path d="M179 100Q206 147 246 123" strokeWidth={11} className={GESTURE} />
 
-      <g transform="translate(39 10) scale(1.7) rotate(-7 50 50)">
-        <g strokeWidth={4.2}>
-          <path d={MARK_PATH} transform="translate(4 5)" className="fill-ink" />
-          <path d={MARK_PATH} className="fill-yellow" />
-        </g>
-        <MascotFace winks />
+      <g transform="translate(39 10) scale(1.7)">
+        <MascotHead wink="hold" />
       </g>
 
       <g className={GESTURE}>
