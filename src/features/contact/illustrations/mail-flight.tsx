@@ -1,3 +1,4 @@
+import { AnimatedSvg } from "@miroiu.dev/components/illustrations/animated-svg";
 import { cn } from "@miroiu.dev/utils/cn";
 
 const PLANE_OUTLINE = "M1 43 112 1 77 92 51 74 31 96 30 59Z";
@@ -8,7 +9,7 @@ interface MailFlightProps {
 
 export function MailFlight({ className }: MailFlightProps) {
   return (
-    <svg
+    <AnimatedSvg
       viewBox="0 0 1000 126"
       aria-hidden
       className={cn("overflow-visible fill-none stroke-ink", className)}
@@ -59,6 +60,6 @@ export function MailFlight({ className }: MailFlightProps) {
           <path d="m67 59 -1 4m15 -11 -1 4m-9 10q5 4 8 -2" strokeWidth={3.5} />
         </g>
       </g>
-    </svg>
+    </AnimatedSvg>
   );
 }

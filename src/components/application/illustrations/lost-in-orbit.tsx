@@ -1,3 +1,4 @@
+import { AnimatedSvg } from "@miroiu.dev/components/illustrations/animated-svg";
 import { cn } from "@miroiu.dev/utils/cn";
 import { AstronautHelmet } from "./astronaut-helmet";
 import { Digit } from "./digit";
@@ -46,7 +47,7 @@ interface LostInOrbitProps {
 
 export function LostInOrbit({ className }: LostInOrbitProps) {
   return (
-    <svg
+    <AnimatedSvg
       viewBox="0 0 800 320"
       aria-hidden
       className={cn(
@@ -107,6 +108,6 @@ export function LostInOrbit({ className }: LostInOrbitProps) {
         className="fill-purple"
       />
       <AstronautHelmet />
-    </svg>
+    </AnimatedSvg>
   );
 }

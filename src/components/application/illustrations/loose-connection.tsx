@@ -1,3 +1,4 @@
+import { AnimatedSvg } from "@miroiu.dev/components/illustrations/animated-svg";
 import { cn } from "@miroiu.dev/utils/cn";
 import { BandagedMascot } from "./bandaged-mascot";
 import { Digit } from "./digit";
@@ -8,10 +9,7 @@ const PLUG_CLASS_NAME =
 function Plug() {
   return (
     <g
-      className={cn(
-        PLUG_CLASS_NAME,
-        "motion-safe:group-hover:translate-x-[10px]",
-      )}
+      className={cn(PLUG_CLASS_NAME, "motion-safe:group-hover:translate-x-2.5")}
     >
       <g transform="translate(296 46) rotate(9)">
         <path
@@ -43,7 +41,7 @@ function Socket() {
     <g
       className={cn(
         PLUG_CLASS_NAME,
-        "motion-safe:group-hover:translate-x-[-10px]",
+        "motion-safe:group-hover:-translate-x-2.5",
       )}
     >
       <g transform="translate(502 45) rotate(-10)">
@@ -80,7 +78,7 @@ interface LooseConnectionProps {
 
 export function LooseConnection({ className }: LooseConnectionProps) {
   return (
-    <svg
+    <AnimatedSvg
       viewBox="0 0 800 346"
       aria-hidden
       className={cn(
@@ -121,6 +119,6 @@ export function LooseConnection({ className }: LooseConnectionProps) {
       <BandagedMascot />
 
       <path d="M86 305 73 318m27-4-4 16M691 97l7-12m5 22 14-6" />
-    </svg>
+    </AnimatedSvg>
   );
 }

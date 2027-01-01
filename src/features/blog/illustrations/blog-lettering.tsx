@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AnimatedSvg } from "@miroiu.dev/components/illustrations/animated-svg";
 import { cn } from "@miroiu.dev/utils/cn";
 
 const STAR_PATH = "M0-19Q3-3 18 0Q3 3 0 19Q-3 3-18 0Q-3-3 0-19Z";
@@ -138,7 +139,7 @@ interface BlogLetteringProps {
 
 export function BlogLettering({ className }: BlogLetteringProps) {
   return (
-    <svg
+    <AnimatedSvg
       viewBox="0 0 860 200"
       aria-hidden
       className={className}
@@ -210,6 +211,6 @@ export function BlogLettering({ className }: BlogLetteringProps) {
           />
         );
       })}
-    </svg>
+    </AnimatedSvg>
   );
 }

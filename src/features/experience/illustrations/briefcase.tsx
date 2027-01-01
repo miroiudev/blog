@@ -1,3 +1,4 @@
+import { AnimatedSvg } from "@miroiu.dev/components/illustrations/animated-svg";
 import { Mascot } from "@miroiu.dev/components/illustrations/mascot";
 import { cn } from "@miroiu.dev/utils/cn";
 
@@ -7,7 +8,7 @@ interface BriefcaseProps {
 
 export function Briefcase({ className }: BriefcaseProps) {
   return (
-    <svg
+    <AnimatedSvg
       viewBox="0 0 360 202"
       aria-hidden
       className={cn(
@@ -111,6 +112,6 @@ export function Briefcase({ className }: BriefcaseProps) {
         className="motion-safe:animate-float [--float-distance:3px]"
         style={{ animationDuration: "4.2s", animationDelay: "-0.9s" }}
       />
-    </svg>
+    </AnimatedSvg>
   );
 }

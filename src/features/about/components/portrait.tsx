@@ -1,12 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import portrait from "@miroiu.dev/assets/images/portrait.webp";
 import { Star } from "@miroiu.dev/components/illustrations/star";
 import { CodeWindow } from "@miroiu.dev/features/about/illustrations/code-window";
+import { usePauseOffscreen } from "@miroiu.dev/hooks/use-pause-offscreen";
 
 export function Portrait() {
+  const ref = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(ref);
+
   return (
-    <div className="relative mx-auto mt-[5%] mb-[1%] aspect-[1.08] w-[min(67%,310px)] md:mt-[7%] md:mb-[2%] md:w-4/5 lg:w-[74%]">
+    <div
+      ref={ref}
+      className="relative mx-auto mt-[5%] mb-[1%] aspect-[1.08] w-[min(67%,310px)] md:mt-[7%] md:mb-[2%] md:w-4/5 lg:w-[74%]"
+    >
       <div className="absolute inset-0 rounded-[12%] border-3 border-ink bg-purple shadow-[7px_7px_0_var(--ink)] before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(#38276b66_1.1px,transparent_1.4px)] before:mask-[linear-gradient(145deg,transparent_35%,black)] before:bg-size-[9px_9px]">
         <div className="absolute inset-x-0 -top-1/4 -bottom-0.5 overflow-hidden rounded-[0_0_12%_12%/0_0_9.6%_9.6%]">
           <Image

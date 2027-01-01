@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePauseOffscreen } from "@miroiu.dev/hooks/use-pause-offscreen";
 import { cn } from "@miroiu.dev/utils/cn";
 import { Mascot } from "./mascot";
 
@@ -13,6 +14,7 @@ interface WavingMascotProps {
 export function WavingMascot({ className }: WavingMascotProps) {
   const ref = useRef<SVGSVGElement>(null);
   const [isWaving, setIsWaving] = useState(false);
+  usePauseOffscreen(ref);
 
   useEffect(() => {
     if (!ref.current) return;

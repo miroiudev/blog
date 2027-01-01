@@ -1,0 +1,6 @@
+@layer base {
+  [data-offscreen],
+  [data-offscreen] * {
+    animation-play-state: paused !important;
+  }
+}
