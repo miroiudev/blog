@@ -40,32 +40,32 @@ export function ShareLinks({ title, url }: ShareLinksProps) {
   const xParams = new URLSearchParams({ text: title, url });
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5 max-md:justify-center max-[481px]:gap-1.75">
-      <strong className="mr-0.75 text-[15px] font-bold max-[411px]:basis-full">
-        Share this post
-      </strong>
-      <CopyButton
-        text={url}
-        label="Copy link"
-        className={cn(PILL_CLASS_NAME, "bg-yellow data-copied:bg-mint")}
-      />
-      <ShareLink
-        href={`https://www.linkedin.com/sharing/share-offsite/?${linkedInParams}`}
-        aria-label="Share on LinkedIn"
-        className="bg-blue"
-      >
-        <LinkedInIcon className="h-4.75 w-4.25 shrink-0" />
-        <span className="group-hover/link:underline max-[411px]:hidden">
-          LinkedIn
-        </span>
-      </ShareLink>
-      <ShareLink
-        href={`https://x.com/intent/tweet?${xParams}`}
-        aria-label="Share on X"
-        className="bg-purple"
-      >
-        <XIcon className="h-4.75 w-4.25 shrink-0" />
-      </ShareLink>
+    <div className="flex flex-col items-center gap-3 md:items-start lg:flex-row lg:items-center">
+      <strong className="text-[15px] font-bold">Share this post</strong>
+      <div className="flex flex-wrap items-center gap-2.5 max-md:justify-center max-[481px]:gap-1.75">
+        <CopyButton
+          text={url}
+          label="Copy link"
+          className={cn(PILL_CLASS_NAME, "bg-yellow data-copied:bg-mint")}
+        />
+        <ShareLink
+          href={`https://www.linkedin.com/sharing/share-offsite/?${linkedInParams}`}
+          aria-label="Share on LinkedIn"
+          className="bg-blue"
+        >
+          <LinkedInIcon className="h-4.75 w-4.25 shrink-0" />
+          <span className="group-hover/link:underline max-[411px]:hidden">
+            LinkedIn
+          </span>
+        </ShareLink>
+        <ShareLink
+          href={`https://x.com/intent/tweet?${xParams}`}
+          aria-label="Share on X"
+          className="bg-purple"
+        >
+          <XIcon className="h-4.75 w-4.25 shrink-0" />
+        </ShareLink>
+      </div>
     </div>
   );
 }
