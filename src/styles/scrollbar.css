@@ -1,0 +1,47 @@
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (any-pointer: fine) and (forced-colors: none) {
+  @layer base {
+    @supports not selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-color: var(--scrollbar-fallback) var(--paper);
+      }
+    }
+
+    html::-webkit-scrollbar {
+      width: 18px;
+    }
+
+    html::-webkit-scrollbar-track:vertical {
+      border-left: 2px solid var(--ink);
+      background: var(--paper);
+    }
+
+    html::-webkit-scrollbar-thumb:vertical {
+      --grip-lines: repeating-linear-gradient(
+        var(--ink) 0 2px,
+        transparent 2px 4px
+      );
+
+      min-height: 46px;
+      border: solid transparent;
+      border-width: 2px 2px 2px 4px;
+      border-radius: 10px;
+      background: var(--grip-lines) center / 6px 10px no-repeat var(--yellow);
+      background-clip: padding-box;
+      box-shadow: inset 0 0 0 2px var(--ink);
+    }
+
+    html::-webkit-scrollbar-thumb:vertical:hover {
+      background-color: var(--scrollbar-hover);
+    }
+
+    html::-webkit-scrollbar-thumb:vertical:active {
+      background-color: var(--pink);
+    }
+  }
+}

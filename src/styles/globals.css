@@ -2,6 +2,7 @@
 @import "./theme/light.css";
 @import "./theme/spacing.css";
 @import "./cursors.css";
+@import "./scrollbar.css";
 @import "./utilities.css";
 @import "./animations/mascot.css";
 @import "./animations/envelope.css";
