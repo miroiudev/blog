@@ -20,6 +20,10 @@
   --color-mint: var(--mint);
   --color-blue: var(--blue);
   --color-peach: var(--peach);
+  --color-coral: var(--coral);
+  --color-error: var(--error);
+  --color-error-surface: var(--error-surface);
+  --color-placeholder: var(--placeholder);
 
   --spacing-section: var(--section-gap);
   --spacing-heading: var(--heading-gap);

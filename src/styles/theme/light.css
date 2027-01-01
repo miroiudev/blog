@@ -12,7 +12,12 @@
   --mint: #83ecc0;
   --blue: #97cbff;
   --peach: #ffad89;
+  --coral: #ff816e;
   --illustration-pink: #ff85be;
+
+  --error: #8f251a;
+  --error-surface: #fff1ec;
+  --placeholder: #757575;
 
   --scrollbar-hover: #f5c52e;
   --scrollbar-fallback: #a67800;
