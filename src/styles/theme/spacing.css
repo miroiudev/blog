@@ -1,0 +1,9 @@
+:root {
+  --section-gap: 52px;
+  --heading-gap: 24px;
+
+  @variant md {
+    --section-gap: clamp(60px, 6.6vw, 92px);
+    --heading-gap: 32px;
+  }
+}

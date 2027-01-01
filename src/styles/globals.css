@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./theme/light.css";
+@import "./theme/spacing.css";
 @import "./cursors.css";
 @import "./utilities.css";
 @import "./animations/mascot.css";
@@ -21,9 +22,16 @@
   --color-mint: var(--mint);
   --color-blue: var(--blue);
   --color-peach: var(--peach);
+
+  --spacing-section: var(--section-gap);
+  --spacing-heading: var(--heading-gap);
+
+  --radius-feature: 22px;
+  --shadow-feature: 5px 5px 0 var(--ink);
 }
 
 @theme {
+  --breakpoint-sm: 701px;
   --breakpoint-md: 761px;
   --breakpoint-lg: 981px;
 }
