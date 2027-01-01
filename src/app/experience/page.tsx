@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { CurrentRole } from "@miroiu.dev/features/experience/current-role";
-import { Education } from "@miroiu.dev/features/experience/education";
-import { Hero } from "@miroiu.dev/features/experience/hero";
-import { PreviousWork } from "@miroiu.dev/features/experience/previous-work";
-import { TechStack } from "@miroiu.dev/features/experience/tech-stack";
+import { CurrentRole } from "@miroiu.dev/features/experience/components/current-role";
+import { Education } from "@miroiu.dev/features/experience/components/education";
+import { Hero } from "@miroiu.dev/features/experience/components/hero";
+import { PreviousWork } from "@miroiu.dev/features/experience/components/previous-work";
+import { TechStack } from "@miroiu.dev/features/experience/components/tech-stack";
 
 export const metadata: Metadata = {
   title: "Experience",

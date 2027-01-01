@@ -1,27 +1,7 @@
-import { OnlineStore } from "@miroiu.dev/components/illustrations/online-store";
-import { Taxi } from "@miroiu.dev/components/illustrations/taxi";
 import { SectionHeading } from "@miroiu.dev/components/ui/section-heading";
+import { JOBS } from "@miroiu.dev/features/experience/constants/jobs";
+import { TimelinePin } from "@miroiu.dev/features/experience/illustrations/timeline-pin";
 import { cn } from "@miroiu.dev/utils/cn";
-
-const JOBS = [
-  {
-    company: "Roweb Development",
-    period: <time dateTime="2023-07">Jul 2023</time>,
-    role: "Software Engineering Intern",
-    text: "During my internship, I built an online store and its admin dashboard with React and .NET. I added product filters and JWT authentication.",
-    Illustration: OnlineStore,
-    className: "[--tint:var(--purple)]",
-  },
-  {
-    company: "Self-employed",
-    period: "2020 – 2023",
-    role: "Freelance Web Developer",
-    text: "I built websites for small businesses. For a US client, I designed, developed and launched a taxi booking site.",
-    Illustration: Taxi,
-    className: "[--tint:var(--pink)]",
-    periodClassName: "selection:bg-ink selection:text-pink",
-  },
-];
 
 export function PreviousWork() {
   return (
@@ -83,27 +63,5 @@ export function PreviousWork() {
         )}
       </ol>
     </section>
-  );
-}
-
-function TimelinePin() {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      aria-hidden
-      className="absolute top-1/2 left-0 hidden w-10 -translate-y-1/2 drop-shadow-[2px_2px_0_var(--ink)] md:block"
-    >
-      <circle
-        cx="20"
-        cy="20"
-        r="18"
-        strokeWidth={3}
-        className="fill-(--tint) stroke-current"
-      />
-      <path
-        d="M20 6Q21 19 34 20Q21 21 20 34Q19 21 6 20Q19 19 20 6"
-        className="timeline-pin-star fill-current"
-      />
-    </svg>
   );
 }

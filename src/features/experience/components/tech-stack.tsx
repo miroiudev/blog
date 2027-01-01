@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { SectionHeading } from "@miroiu.dev/components/ui/section-heading";
+import { TECHNOLOGY_GROUPS } from "@miroiu.dev/features/experience/constants/technologies";
 import { cn } from "@miroiu.dev/utils/cn";
 import { StickerFilters } from "./sticker-filters";
-import { TECHNOLOGY_GROUPS } from "./technologies";
 
 const TAPE =
   "before:absolute before:-top-3.5 before:left-1/2 before:h-6.5 before:w-25 before:-translate-x-1/2 before:-rotate-5 even:before:rotate-5 before:bg-[#ffe297e8] before:bg-[repeating-linear-gradient(90deg,#85531909_0_1px,transparent_1px_4px)] before:shadow-[inset_0_0_0_1px_#925c1529] before:[clip-path:polygon(0_0,100%_0,97%_25%,100%_50%,97%_75%,100%_100%,0_100%,3%_75%,0_50%,3%_25%)]";
