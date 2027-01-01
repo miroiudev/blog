@@ -1,0 +1,11 @@
+@theme {
+  --animate-voltage: voltage 3s ease-in-out infinite;
+  --animate-voltage-surge: voltage 550ms ease-in-out 2;
+  --ease-plug: cubic-bezier(0.15, 1.35, 0.35, 1);
+
+  @keyframes voltage {
+    50% {
+      transform: scale(0.88) rotate(6deg);
+    }
+  }
+}

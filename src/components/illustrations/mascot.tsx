@@ -26,6 +26,11 @@ const WINK_CLASS_NAMES = {
   },
 } satisfies Record<string, WinkClassNames>;
 
+const MOUTH_PATHS = {
+  happy: "M41 60Q48 68 55 60",
+  sad: "M41 65Q48 58 55 65",
+};
+
 const MARK_PATH =
   "M8 83V19Q8 13 14 13H29Q33 13 35 17L48 39L61 17Q63 13 67 13H82Q88 13 88 19V83Q88 87 84 87H66Q62 87 62 83V64L52 79Q48 85 44 79L34 64V83Q34 87 30 87H12Q8 87 8 83Z";
 
@@ -61,10 +66,11 @@ function MarkOutline() {
 }
 
 interface FaceProps {
+  mood?: keyof typeof MOUTH_PATHS;
   wink?: keyof typeof WINK_CLASS_NAMES;
 }
 
-function Face({ wink }: FaceProps) {
+function Face({ mood = "happy", wink }: FaceProps) {
   const classNames: WinkClassNames | undefined = wink && WINK_CLASS_NAMES[wink];
 
   return (
@@ -84,7 +90,7 @@ function Face({ wink }: FaceProps) {
           />
         )}
         <path
-          d="M41 60Q48 68 55 60"
+          d={MOUTH_PATHS[mood]}
           strokeWidth={3.7}
           className={classNames?.smile}
         />
