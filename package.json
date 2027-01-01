@@ -9,7 +9,8 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "generate:stickers": "bun scripts/generate-tech-stickers.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.2.0",
@@ -38,6 +39,7 @@
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.3.0",
     "prettier": "3.10.3",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
