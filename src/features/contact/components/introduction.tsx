@@ -1,8 +1,11 @@
 import { Envelope } from "@miroiu.dev/components/illustrations/envelope";
-import { GreetingEnvelope } from "@miroiu.dev/components/illustrations/greeting-envelope";
 import { LinkedInIcon } from "@miroiu.dev/components/illustrations/social-icons";
+import {
+  EMAIL_ADDRESS,
+  LINKEDIN_URL,
+} from "@miroiu.dev/features/contact/constants/contact-details";
+import { GreetingEnvelope } from "@miroiu.dev/features/contact/illustrations/greeting-envelope";
 import { ContactLink } from "./contact-link";
-import { EMAIL_ADDRESS } from "./message-draft";
 
 export function Introduction() {
   return (
@@ -28,7 +31,7 @@ export function Introduction() {
           {EMAIL_ADDRESS}
         </ContactLink>
         <ContactLink
-          href="https://www.linkedin.com/in/miroiu-gabriel/"
+          href={LINKEDIN_URL}
           icon={<LinkedInIcon className="w-[67%]" />}
           tileClassName="rotate-5 bg-blue"
           isExternal

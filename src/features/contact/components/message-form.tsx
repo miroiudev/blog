@@ -1,21 +1,16 @@
 "use client";
 
-import { useRef, useState, type SubmitEvent } from "react";
-import { SendIcon } from "@miroiu.dev/components/illustrations/send-icon";
 import { Button } from "@miroiu.dev/components/ui/button";
+import {
+  MAX_SUBJECT_LENGTH,
+  WINDOW_DOT_COLORS,
+} from "@miroiu.dev/features/contact/constants/message-form";
+import { useMessageDraft } from "@miroiu.dev/features/contact/hooks/use-message-draft";
+import { SendIcon } from "@miroiu.dev/features/contact/illustrations/send-icon";
+import { getMessageCounter } from "@miroiu.dev/features/contact/lib/message-draft";
 import { cn } from "@miroiu.dev/utils/cn";
 import { DraftField } from "./draft-field";
-import {
-  createMailtoUrl,
-  MAX_MESSAGE_LENGTH,
-  MAX_SUBJECT_LENGTH,
-  validateMessage,
-  validateSubject,
-  type DraftErrors,
-} from "./message-draft";
 
-const COUNTER_THRESHOLD = 1600;
-const WINDOW_DOT_COLORS = ["bg-pink", "bg-yellow", "bg-mint"];
 const TEXT_CONTROL = cn(
   "mt-1.5 block w-full rounded-[10px] border-2 border-ink bg-paper px-3 py-2.5 text-base font-medium placeholder:text-placeholder",
   "ease-[ease] motion-safe:transition-[background-color,border-color] motion-safe:duration-160",
@@ -25,39 +20,16 @@ const TEXT_CONTROL = cn(
 );
 
 export function MessageForm() {
-  const subjectRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [errors, setErrors] = useState<DraftErrors>({});
-
-  const isNearLimit = message.length >= COUNTER_THRESHOLD;
-  const messageCounter = `${message.length.toLocaleString("en-US")} / ${MAX_MESSAGE_LENGTH.toLocaleString("en-US")}`;
-
-  function changeSubject(value: string) {
-    setSubject(value);
-    if (errors.subject)
-      setErrors({ ...errors, subject: validateSubject(value) });
-  }
-
-  function changeMessage(value: string) {
-    setMessage(value);
-    setErrors({ ...errors, message: validateMessage(value) });
-  }
-
-  function openEmailApp(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const draftErrors: DraftErrors = {
-      subject: validateSubject(subject),
-      message: validateMessage(message),
-    };
-    setErrors(draftErrors);
-
-    if (draftErrors.subject) subjectRef.current?.focus();
-    else if (draftErrors.message) messageRef.current?.focus();
-    else window.location.assign(createMailtoUrl({ subject, message }));
-  }
+  const {
+    subject,
+    message,
+    errors,
+    subjectRef,
+    messageRef,
+    changeSubject,
+    changeMessage,
+    openEmailApp,
+  } = useMessageDraft();
 
   return (
     <form
@@ -99,7 +71,7 @@ export function MessageForm() {
           id="message"
           label="Message"
           error={errors.message}
-          counter={isNearLimit ? messageCounter : undefined}
+          counter={getMessageCounter(message)}
         >
           <textarea
             ref={messageRef}

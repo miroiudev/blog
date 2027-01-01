@@ -1,6 +1,8 @@
-export const EMAIL_ADDRESS = "miroiugabriel1231@gmail.com";
-export const MAX_SUBJECT_LENGTH = 140;
-export const MAX_MESSAGE_LENGTH = 2000;
+import { EMAIL_ADDRESS } from "@miroiu.dev/features/contact/constants/contact-details";
+import {
+  COUNTER_THRESHOLD,
+  MAX_MESSAGE_LENGTH,
+} from "@miroiu.dev/features/contact/constants/message-form";
 
 export interface MessageDraft {
   subject: string;
@@ -9,6 +11,10 @@ export interface MessageDraft {
 
 export type DraftErrors = Partial<MessageDraft>;
 
+function formatCount(count: number) {
+  return count.toLocaleString("en-US");
+}
+
 export function validateSubject(subject: string) {
   if (!subject.trim()) return "Add a subject.";
 }
@@ -16,7 +22,12 @@ export function validateSubject(subject: string) {
 export function validateMessage(message: string) {
   if (!message.trim()) return "Write a message.";
   if (message.length > MAX_MESSAGE_LENGTH)
-    return `Limit of ${MAX_MESSAGE_LENGTH.toLocaleString("en-US")} characters.`;
+    return `Limit of ${formatCount(MAX_MESSAGE_LENGTH)} characters.`;
+}
+
+export function getMessageCounter(message: string) {
+  if (message.length >= COUNTER_THRESHOLD)
+    return `${formatCount(message.length)} / ${formatCount(MAX_MESSAGE_LENGTH)}`;
 }
 
 export function createMailtoUrl({ subject, message }: MessageDraft) {

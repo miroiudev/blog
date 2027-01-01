@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { MailFlight } from "@miroiu.dev/components/illustrations/mail-flight";
-import { Introduction } from "@miroiu.dev/features/contact/introduction";
-import { MessageForm } from "@miroiu.dev/features/contact/message-form";
+import { Introduction } from "@miroiu.dev/features/contact/components/introduction";
+import { MessageForm } from "@miroiu.dev/features/contact/components/message-form";
+import { MailFlight } from "@miroiu.dev/features/contact/illustrations/mail-flight";
 
 export const metadata: Metadata = {
   title: "Let’s talk",
