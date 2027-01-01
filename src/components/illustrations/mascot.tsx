@@ -4,7 +4,7 @@ import { cn } from "@miroiu.dev/utils/cn";
 interface WinkClassNames {
   eye: string;
   wink: string;
-  smile: string;
+  smile?: string;
   cheeks?: string;
 }
 
@@ -19,6 +19,10 @@ const WINK_CLASS_NAMES = {
     eye: "mascot-eye-once",
     wink: "mascot-wink-once",
     smile: "mascot-smile",
+  },
+  eye: {
+    eye: "mascot-eye",
+    wink: "mascot-wink",
   },
 } satisfies Record<string, WinkClassNames>;
 
