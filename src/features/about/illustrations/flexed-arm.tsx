@@ -1,5 +1,5 @@
+import { Sparkle } from "@miroiu.dev/components/illustrations/sparkle";
 import { cn } from "@miroiu.dev/utils/cn";
-import { Sparkle } from "./sparkle";
 
 interface FlexedArmProps {
   className?: string;

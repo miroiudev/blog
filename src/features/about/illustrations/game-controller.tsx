@@ -1,5 +1,5 @@
+import { Sparkle } from "@miroiu.dev/components/illustrations/sparkle";
 import { cn } from "@miroiu.dev/utils/cn";
-import { Sparkle } from "./sparkle";
 
 const BUTTONS = [
   { cx: 208, cy: 69, fill: "var(--yellow)" },

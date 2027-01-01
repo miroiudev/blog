@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Hero } from "@miroiu.dev/features/about/hero";
-import { FollowPanel } from "@miroiu.dev/features/about/follow-panel";
-import { FunFacts } from "@miroiu.dev/features/about/fun-facts";
+import { FollowPanel } from "@miroiu.dev/features/about/components/follow-panel";
+import { FunFacts } from "@miroiu.dev/features/about/components/fun-facts";
+import { Hero } from "@miroiu.dev/features/about/components/hero";
 
 export const metadata: Metadata = {
   title: "About",

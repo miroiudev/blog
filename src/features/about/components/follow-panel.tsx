@@ -1,35 +1,7 @@
-import { PointingMascot } from "@miroiu.dev/components/illustrations/pointing-mascot";
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  MediumIcon,
-} from "@miroiu.dev/components/illustrations/social-icons";
 import { SectionHeading } from "@miroiu.dev/components/ui/section-heading";
+import { SOCIAL_LINKS } from "@miroiu.dev/features/about/constants/social-links";
+import { PointingMascot } from "@miroiu.dev/features/about/illustrations/pointing-mascot";
 import { cn } from "@miroiu.dev/utils/cn";
-
-const SOCIAL_LINKS = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/miroiu-gabriel/",
-    Icon: LinkedInIcon,
-    tileClassName: "bg-blue",
-    iconClassName: "w-[52%]",
-  },
-  {
-    label: "Medium",
-    href: "https://medium.com/@miroiu-dev",
-    Icon: MediumIcon,
-    tileClassName: "bg-mint",
-    iconClassName: "w-[65%]",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/miroiudev",
-    Icon: GitHubIcon,
-    tileClassName: "bg-purple",
-    iconClassName: "w-[52%]",
-  },
-];
 
 export function FollowPanel() {
   return (

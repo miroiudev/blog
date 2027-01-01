@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import portrait from "@miroiu.dev/assets/images/portrait.webp";
-import { CodeWindow } from "@miroiu.dev/components/illustrations/code-window";
 import { Star } from "@miroiu.dev/components/illustrations/star";
+import { CodeWindow } from "@miroiu.dev/features/about/illustrations/code-window";
 
 export function Portrait() {
   return (

@@ -1,5 +1,5 @@
+import { Sparkle } from "@miroiu.dev/components/illustrations/sparkle";
 import { cn } from "@miroiu.dev/utils/cn";
-import { Sparkle } from "./sparkle";
 
 const STAR_PATH =
   "M0 -5L1.6 -1.01L5.9 -0.72L2.59 2.04L3.64 6.22L0 3.93L-3.64 6.22L-2.59 2.04L-5.9 -0.72L-1.6 -1.01Z";

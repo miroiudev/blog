@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Rays } from "@miroiu.dev/components/illustrations/rays";
-import { RomanianFlag } from "@miroiu.dev/components/illustrations/romanian-flag";
+import { HeadlineUnderline } from "@miroiu.dev/features/about/illustrations/headline-underline";
+import { Rays } from "@miroiu.dev/features/about/illustrations/rays";
+import { RomanianFlag } from "@miroiu.dev/features/about/illustrations/romanian-flag";
 import { Portrait } from "./portrait";
 
 export function Hero() {
@@ -18,17 +19,7 @@ export function Hero() {
           into{" "}
           <span className="relative inline-block">
             software.
-            <svg
-              viewBox="0 0 337 30"
-              aria-hidden
-              className="absolute bottom-[-0.16em] left-0 -z-1 w-[105%] fill-none"
-              stroke="#ffce32"
-              strokeWidth={9}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 17Q130 -3 330 10Q170 8 58 24" />
-            </svg>
+            <HeadlineUnderline className="absolute bottom-[-0.16em] left-0 -z-1 w-[105%]" />
           </span>
         </h1>
 

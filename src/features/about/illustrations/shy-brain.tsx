@@ -1,5 +1,5 @@
+import { Sparkle } from "@miroiu.dev/components/illustrations/sparkle";
 import { cn } from "@miroiu.dev/utils/cn";
-import { Sparkle } from "./sparkle";
 
 const HAND_PATH =
   "M91 145Q84 134 94 130Q98 120 109 125L134 128Q147 127 147 135Q147 143 130 143Q132 155 124 163Q106 175 91 145Z";
