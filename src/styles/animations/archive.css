@@ -1,0 +1,63 @@
+@theme {
+  --animate-archive-stripes: archive-stripes 1s linear infinite;
+
+  @keyframes archive-stripes {
+    to {
+      translate: 8px 0;
+    }
+  }
+}
+
+@keyframes folder-lens-scan {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  23%,
+  30% {
+    transform: translate(-6px, -3.5px) rotate(1.5deg);
+  }
+  55%,
+  62% {
+    transform: translate(4.5px, -1.5px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(2.5px, 1.5px) rotate(-1deg);
+  }
+}
+
+@utility folder-lens-scan {
+  transform-origin: 173px 101px;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: folder-lens-scan 4.8s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes draft-pencil-write {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  12%,
+  34% {
+    transform: translate(5px, -3px) rotate(3deg);
+  }
+  23% {
+    transform: translate(-3px, 1px) rotate(-2deg);
+  }
+}
+
+@utility draft-pencil-write {
+  transform-origin: 201px 175px;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: draft-pencil-write 3.4s ease-in-out infinite;
+    }
+  }
+}
