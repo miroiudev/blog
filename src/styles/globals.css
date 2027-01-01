@@ -1,21 +1,13 @@
 @import "tailwindcss";
-@import "./theme/light.css";
-@import "./theme/spacing.css";
+@import "./theme.css";
 @import "./cursors.css";
 @import "./scrollbar.css";
 @import "./utilities.css";
-@import "./animations/mascot.css";
-@import "./animations/envelope.css";
-@import "./animations/wave.css";
-@import "./animations/float.css";
-@import "./animations/bounce.css";
-@import "./animations/flexed-arm.css";
-@import "./animations/game-controller.css";
-@import "./animations/passport.css";
-@import "./animations/shy-brain.css";
+@import "./animations.css";
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+  --font-sans:
+    var(--font-dm-sans), Arial, sans-serif;
   --font-display: var(--font-bricolage), Arial, sans-serif;
 
   --color-ink: var(--ink);
