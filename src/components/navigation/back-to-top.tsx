@@ -2,13 +2,10 @@
 
 import { ArrowUpIcon } from "@miroiu.dev/components/illustrations/arrow-up-icon";
 import { cn } from "@miroiu.dev/utils/cn";
-import { prefersReducedMotion } from "@miroiu.dev/utils/prefers-reduced-motion";
 
 function scrollToTop() {
-  const reduceMotion = prefersReducedMotion();
-
   document.getElementById("home-link")?.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 interface BackToTopProps {
