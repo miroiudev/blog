@@ -8,6 +8,7 @@ import { cn } from "@miroiu.dev/utils/cn";
 
 interface NavbarLinkProps {
   href: string;
+  section?: string;
   children: ReactNode;
 }
 
@@ -15,8 +16,10 @@ interface RootProps extends NavbarLinkProps {
   className?: string;
 }
 
-function Root({ href, className, children }: RootProps) {
-  const isCurrent = usePathname() === href;
+function Root({ href, section, className, children }: RootProps) {
+  const pathname = usePathname();
+  const isInSection = Boolean(section && pathname.startsWith(section));
+  const isCurrent = pathname === href || isInSection;
 
   return (
     <Link
@@ -38,10 +41,11 @@ function PendingMarker() {
   return pending && <span hidden data-link-pending />;
 }
 
-export function Text({ href, children }: NavbarLinkProps) {
+export function Text({ href, section, children }: NavbarLinkProps) {
   return (
     <Root
       href={href}
+      section={section}
       className={cn(
         "relative touch:inline-flex touch:min-h-11 touch:min-w-11 touch:items-center touch:justify-center",
         "after:absolute after:-bottom-1.5 after:left-[-6%] after:h-2 after:w-[112%] after:-rotate-3 after:rounded-[100%_20%] after:bg-pink touch:after:bottom-1 forced-colors:after:hidden",

@@ -10,3 +10,13 @@
 @utility sticker-shadow {
   filter: drop-shadow(4px 5px var(--ink));
 }
+
+@utility post-container {
+  width: 90%;
+  max-width: 880px;
+  margin-inline: auto;
+
+  @variant lg {
+    width: 86%;
+  }
+}

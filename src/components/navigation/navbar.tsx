@@ -3,8 +3,14 @@ import { Envelope } from "@miroiu.dev/components/illustrations/envelope";
 import { Logo } from "@miroiu.dev/components/illustrations/logo";
 import * as NavbarLink from "./navbar-link";
 
-const NAVBAR_LINKS = [
-  { href: "/", label: "Blog" },
+interface NavbarItem {
+  href: string;
+  label: string;
+  section?: string;
+}
+
+const NAVBAR_LINKS: NavbarItem[] = [
+  { href: "/", label: "Blog", section: "/post/" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
 ];
@@ -26,8 +32,8 @@ export function Navbar() {
           aria-label="Main"
           className="flex items-center font-[750] max-md:order-last max-md:w-full max-md:justify-between max-md:text-[15px] md:gap-6 lg:gap-10"
         >
-          {NAVBAR_LINKS.map(({ href, label }) => (
-            <NavbarLink.Text key={href} href={href}>
+          {NAVBAR_LINKS.map(({ href, label, section }) => (
+            <NavbarLink.Text key={href} href={href} section={section}>
               {label}
             </NavbarLink.Text>
           ))}
