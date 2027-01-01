@@ -1,4 +1,5 @@
 import { MARK_PATH } from "./mark-path";
+import { MascotFace } from "./mascot-face";
 
 const WORDMARK_GLYPHS = [
   {
@@ -55,28 +56,7 @@ export function Logo({ className }: LogoProps) {
           <path d={MARK_PATH} transform="translate(4 5)" className="fill-ink" />
           <path d={MARK_PATH} className="fill-yellow" />
         </g>
-        <g
-          className="fill-none stroke-ink"
-          strokeWidth={6.3}
-          strokeLinecap="round"
-        >
-          <path d="M37 45v7" />
-          <path d="M59 45v7" className="mascot-eye" />
-          <path
-            d="M53 51Q59 43 65 51"
-            strokeWidth={4.3}
-            className="mascot-wink"
-          />
-          <path
-            d="M41 60Q48 68 55 60"
-            strokeWidth={3.7}
-            className="mascot-smile"
-          />
-        </g>
-        <g fill="#ff7899" className="mascot-cheeks">
-          <ellipse cx="28" cy="57" rx="5" ry="3" />
-          <ellipse cx="68" cy="57" rx="5" ry="3" />
-        </g>
+        <MascotFace winks />
       </g>
       <g className="fill-ink" transform="translate(113 74) scale(0.065 -0.065)">
         {WORDMARK_GLYPHS.map(({ x, d }) => (
