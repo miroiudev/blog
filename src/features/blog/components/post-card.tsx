@@ -78,7 +78,7 @@ export function Topic({ name }: TopicProps) {
 
 export function Title({ children }: SlotProps) {
   return (
-    <h3 className="font-display text-[29px]/[1.12] font-extrabold tracking-[-0.04em]">
+    <h3 className="font-display text-[29px]/[1.12] font-extrabold tracking-[-0.04em] text-balance">
       {children}
     </h3>
   );
