@@ -44,6 +44,12 @@
   }
 }
 
+@custom-variant current-or-pending {
+  &:is([aria-current="page"], :has([data-link-pending])) {
+    @slot;
+  }
+}
+
 @custom-variant group-engaged {
   &:is(:where(.group):is(:hover, :focus-visible, :active) *) {
     @slot;

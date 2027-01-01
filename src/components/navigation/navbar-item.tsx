@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { buttonVariants } from "@miroiu.dev/components/ui/button";
@@ -20,7 +20,8 @@ const navbarItem = cva(
           buttonVariants(),
           "gap-[11px] whitespace-nowrap active:bg-pink",
           "max-md:gap-2 max-md:px-2.5 max-md:py-[7px] max-md:text-sm",
-          "aria-[current=page]:bg-pink aria-[current=page]:selection:bg-ink aria-[current=page]:selection:text-pink",
+          "current-or-pending:translate-[3px]! current-or-pending:shadow-[1px_1px_0_var(--ink)]!",
+          "current-or-pending:bg-pink current-or-pending:selection:bg-ink current-or-pending:selection:text-pink",
         ],
       },
     },
@@ -45,6 +46,13 @@ export function NavbarItem({ href, variant, children }: NavbarItemProps) {
       className={navbarItem({ variant })}
     >
       {children}
+      <PendingMarker />
     </Link>
   );
+}
+
+function PendingMarker() {
+  const { pending } = useLinkStatus();
+
+  return pending && <span hidden data-link-pending />;
 }
