@@ -17,7 +17,10 @@ const bricolage = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Gabriel Miroiu | Fullstack Developer",
+  title: {
+    default: "Gabriel Miroiu | Fullstack Developer",
+    template: "%s | Gabriel Miroiu",
+  },
   description: "Gabriel Miroiu’s blog and developer portfolio.",
 };
 
