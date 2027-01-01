@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "sugar-high": {
+      "commit": "fac743c05ad7fc5543b72de2135663a9b4bad50d",
+      "computedHash": "86d904398a84fafd9249bb797da35beab722fb90ed4306cb95874790fd9dcde8",
+      "skillPath": "skills/sugar-high/SKILL.md",
+      "source": "huozhi/sugar-high",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
