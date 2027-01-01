@@ -10,8 +10,8 @@ import { ContactLink } from "./contact-link";
 export function Introduction() {
   return (
     <div>
-      <div className="group/headline mt-5.5 mb-3 flex items-center justify-between @min-[740px]:mt-0 @min-[740px]:mb-8 @min-[740px]:flex-col-reverse @min-[740px]:items-start">
-        <h1 className="relative isolate mt-4 mb-6 font-display text-[12cqw] leading-[0.98] font-extrabold tracking-[-0.06em] [word-spacing:0.04em] before:absolute before:right-0 before:bottom-[-4%] before:-z-1 before:h-[15%] before:w-[74%] before:-rotate-3 before:rounded-[100%_30%] before:bg-purple md:mt-5.25 md:mb-7.5 @min-[740px]:text-[7.6cqw]">
+      <div className="group/headline mb-3 flex items-start justify-between @min-[740px]:mb-8 @min-[740px]:flex-col-reverse">
+        <h1 className="relative isolate mb-6 font-display text-[12cqw] leading-[0.98] font-extrabold tracking-[-0.06em] [word-spacing:0.04em] before:absolute before:right-0 before:bottom-[-4%] before:-z-1 before:h-[15%] before:w-[74%] before:-rotate-3 before:rounded-[100%_30%] before:bg-purple md:mb-7.5 @min-[740px]:mt-5.25 @min-[740px]:text-[7.6cqw]">
           Say hello.
         </h1>
         <GreetingEnvelope className="w-[27%] ease-[ease] group-focus-within/layout:motion-safe:transform-[rotate(7deg)_translateY(-4px)] group-hover/headline:motion-safe:transform-[rotate(7deg)_translateY(-4px)] motion-safe:transition-transform motion-safe:duration-220 @min-[740px]:mb-5 @min-[740px]:w-[29%]" />

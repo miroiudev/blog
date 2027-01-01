@@ -6,7 +6,7 @@ import { Portrait } from "./portrait";
 
 export function Hero() {
   return (
-    <div className="grid items-center gap-8.5 pt-9.25 pb-section md:grid-cols-[59%_41%] md:gap-0 md:pt-[clamp(54px,5vw,74px)]">
+    <div className="grid items-center gap-8.5 pb-section md:grid-cols-[59%_41%] md:gap-0">
       <div>
         <p className="flex items-center gap-3 font-display text-[21px] leading-[1.05] font-bold tracking-[-0.035em] md:text-[clamp(22px,2vw,29px)]">
           <Rays className="w-[1.14em]" />

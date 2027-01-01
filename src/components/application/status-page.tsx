@@ -7,7 +7,7 @@ interface RootProps {
 
 function Root({ children }: RootProps) {
   return (
-    <div className="page-container flex min-h-[75svh] flex-col items-center justify-center pt-[clamp(46px,6vh,80px)] pb-section text-center max-[601px]:min-h-[68svh] max-[601px]:py-15">
+    <div className="page-container flex min-h-[calc(75svh-var(--page-top-gap))] flex-col items-center justify-center pb-section text-center max-[601px]:min-h-[calc(68svh-var(--page-top-gap))] max-[601px]:pb-page-top">
       {children}
     </div>
   );

@@ -12,7 +12,7 @@ export default function GlobalErrorPage() {
   return (
     <html lang="en" className={fontVariables}>
       <body>
-        <main className="flex min-h-svh flex-col justify-center">
+        <main className="flex min-h-svh flex-col justify-center pt-page-top">
           <ServerError onRetry={reloadPage} />
         </main>
       </body>

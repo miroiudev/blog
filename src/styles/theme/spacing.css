@@ -1,8 +1,10 @@
 :root {
+  --page-top-gap: 37px;
   --section-gap: 52px;
   --heading-gap: 24px;
 
   @variant md {
+    --page-top-gap: clamp(54px, 5vw, 74px);
     --section-gap: clamp(60px, 6.6vw, 92px);
     --heading-gap: 32px;
   }

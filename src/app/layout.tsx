@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-svh flex-col">
         <Navbar />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main className="flex flex-1 flex-col pt-page-top">{children}</main>
         <Footer />
       </body>
     </html>

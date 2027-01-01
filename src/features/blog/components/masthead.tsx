@@ -4,7 +4,7 @@ import { BlogLettering } from "@miroiu.dev/features/blog/illustrations/blog-lett
 
 export function Masthead() {
   return (
-    <div className="pt-[clamp(26px,3vw,44px)] pb-section text-center">
+    <div className="pb-section text-center">
       <h1 className="mx-auto w-full max-w-212.5">
         <span className="sr-only">Blog</span>
         <BlogLettering className="h-auto w-full" />

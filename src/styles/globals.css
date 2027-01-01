@@ -26,6 +26,7 @@
   --color-error-surface: var(--error-surface);
   --color-placeholder: var(--placeholder);
 
+  --spacing-page-top: var(--page-top-gap);
   --spacing-section: var(--section-gap);
   --spacing-heading: var(--heading-gap);
 

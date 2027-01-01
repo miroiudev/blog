@@ -4,7 +4,7 @@ import { HeadlineUnderline } from "@miroiu.dev/features/experience/illustrations
 
 export function Hero() {
   return (
-    <div className="relative pt-9.25 md:pt-[clamp(54px,5vw,74px)] md:pr-[34%]">
+    <div className="relative md:pr-[34%]">
       <h1 className="isolate mb-[clamp(22px,2.4vw,36px)] font-display text-[min(11.25vw,74px)] leading-[0.98] font-extrabold tracking-[-0.055em] [word-spacing:0.04em] md:text-[min(6.75vw,94px)]">
         My{" "}
         <span className="relative inline-block">
@@ -18,7 +18,7 @@ export function Hero() {
         From freelance websites to software that powers the travel industry.
       </p>
 
-      <Briefcase className="absolute top-[calc(50%+clamp(27px,2.5vw,37px))] right-0 hidden w-[33%] -translate-y-1/2 md:block" />
+      <Briefcase className="absolute top-1/2 right-0 hidden w-[33%] -translate-y-1/2 md:block" />
     </div>
   );
 }

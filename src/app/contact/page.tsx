@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="page-container @container min-h-[75vh] py-section min-[823px]:grid min-[823px]:grid-cols-1 min-[823px]:grid-rows-[auto_minmax(var(--section-gap),1fr)] min-[823px]:pb-0">
+    <div className="page-container @container min-h-[calc(75vh-var(--page-top-gap))] pb-section min-[823px]:grid min-[823px]:grid-cols-1 min-[823px]:grid-rows-[auto_minmax(var(--section-gap),1fr)] min-[823px]:pb-0">
       <div className="group/layout @min-[740px]:grid @min-[740px]:grid-cols-[46%_48%] @min-[740px]:items-center @min-[740px]:gap-[6%]">
         <Introduction />
         <MessageForm />
