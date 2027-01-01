@@ -1,0 +1,242 @@
+---
+title: 3 Must-Know Rendering Optimizations in React
+description: Learn why React components re-render, and three ways to structure them so slow components don’t re-render when they don’t have to.
+topic: Code
+cover: react
+publishedAt: "2023-08-23"
+---
+
+There are 3 reasons a component will re-render:
+
+1. **State changes** — this occurs when your component’s state is altered.
+2. **Parent re-render** — a parent component re-renders, which recursively re-renders all of its children.
+3. **Context value changes** — this occurs when the value of a context your component reads is changed.
+
+If you want a deep understanding of how rendering works, you should check out [the official documentation](https://react.dev/learn/render-and-commit).
+
+Now that we’ve got a handle on why re-rendering happens, let’s move on to discussing how we can improve performance.
+
+## Passing state down
+
+Let’s look at the following example. Can you spot the issue?
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsOpen(true)}>Open</button>
+      {isOpen ? <Popover /> : null}
+      <HeavyComponent />
+      <ReallyHeavyComponent />
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+We intend to open the popover when the button is clicked. It might look fine, but whenever the `isOpen` state changes, the component also re-renders the heavy components, even though nothing about them has changed. This leads to poor performance. So how can we fix this?
+
+We could use `memo` to memoize the components and prevent unnecessary re-renders like this:
+
+<CodeFile name="Component.jsx">
+
+```jsx
+const MemoizedHeavyComponent = memo(HeavyComponent);
+const MemoizedReallyHeavyComponent = memo(ReallyHeavyComponent);
+
+export function Component() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsOpen(true)}>Open</button>
+      {isOpen ? <Popover /> : null}
+      <MemoizedHeavyComponent />
+      <MemoizedReallyHeavyComponent />
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+While this works, there is a simpler solution. We can move the state, along with the button and popover that use it, into its own component.
+
+<CodeFile name="ButtonWithPopover.jsx">
+
+```jsx
+export function ButtonWithPopover() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setIsOpen(true)}>Open</button>
+      {isOpen ? <Popover /> : null}
+    </>
+  );
+}
+```
+
+</CodeFile>
+
+Now whenever the state changes, only `ButtonWithPopover` and the popover inside it will re-render. The final code looks like this:
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  return (
+    <div>
+      <ButtonWithPopover />
+      <HeavyComponent />
+      <ReallyHeavyComponent />
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+## Components as children prop
+
+Consider the following example:
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  const [scrollY, setScrollY] = useState(0);
+
+  return (
+    <div onScroll={({ currentTarget }) => setScrollY(currentTarget.scrollTop)}>
+      <HeavyComponent />
+      <ReallyHeavyComponent />
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+Again, changing the state re-renders the heavy components, which is unnecessary. We can apply the previous optimization with a slight modification.
+
+<CodeFile name="WithScroll.jsx">
+
+```jsx
+export function WithScroll({ children }) {
+  const [scrollY, setScrollY] = useState(0);
+
+  return (
+    <div onScroll={({ currentTarget }) => setScrollY(currentTarget.scrollTop)}>
+      {children}
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+Here we pass our heavy components as `children`, and they will be unaffected when state changes inside `WithScroll`.
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  return (
+    <WithScroll>
+      <HeavyComponent />
+      <ReallyHeavyComponent />
+    </WithScroll>
+  );
+}
+```
+
+</CodeFile>
+
+Why does this work? Nesting elements inside a component is just syntactic sugar for passing them as the `children` prop. Those elements are created by `Component`, not by `WithScroll`. When the state inside `WithScroll` changes, it receives the exact same `children` as before, so React skips re-rendering them. We can write the component from above like this:
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  return (
+    <WithScroll
+      children={
+        <>
+          <HeavyComponent />
+          <ReallyHeavyComponent />
+        </>
+      }
+    />
+  );
+}
+```
+
+</CodeFile>
+
+## Components as props
+
+What is wrong here?
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component() {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  return (
+    <div className="wrapper">
+      <div className="menu">
+        <SlowComponent />
+      </div>
+      <div className="content">
+        <button onClick={() => setIsCollapsed(!isCollapsed)}>Toggle</button>
+        <VerySlowComponent />
+      </div>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+When `isCollapsed` changes, `SlowComponent` and `VerySlowComponent` have to re-render. To prevent this, we can pass our components as props, which works the same way as `children` did in [the previous section](#components-as-children-prop).
+
+<CodeFile name="Component.jsx">
+
+```jsx
+export function Component({ menu, content }) {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  return (
+    <div className="wrapper">
+      <div className="menu">{menu}</div>
+      <div className="content">
+        <button onClick={() => setIsCollapsed(!isCollapsed)}>Toggle</button>
+        {content}
+      </div>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+And the final code is:
+
+<CodeFile name="ParentComponent.jsx">
+
+```jsx
+export function ParentComponent() {
+  return <Component menu={<SlowComponent />} content={<VerySlowComponent />} />;
+}
+```
+
+</CodeFile>
+
+Now, when state changes inside `Component`, the `menu` and `content` props stay the same, so the slow components only re-render if `ParentComponent` does.
