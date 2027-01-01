@@ -1,9 +1,10 @@
 "use client";
 
 import { cn } from "@miroiu.dev/utils/cn";
+import { prefersReducedMotion } from "@miroiu.dev/utils/prefers-reduced-motion";
 
 function scrollToTop() {
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = prefersReducedMotion();
 
   document.getElementById("home-link")?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
