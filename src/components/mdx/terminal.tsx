@@ -30,7 +30,7 @@ export function Terminal({ filename, children }: TerminalProps) {
         <CopyButton
           text={code}
           label="Copy code"
-          className="ml-auto gap-1.75 text-[13px] md:text-sm touch:min-h-11 touch:min-w-11 touch:justify-center [&_span:last-child]:group-hover:underline [&_span:last-child]:group-data-copied:underline"
+          className="ml-auto gap-1.75 text-[13px] md:text-sm touch:min-h-11 touch:min-w-11 touch:justify-center **:aria-[live=polite]:group-hover:underline **:aria-[live=polite]:group-data-copied:underline"
         />
       </figcaption>
       <CodeScroller html={html} />
