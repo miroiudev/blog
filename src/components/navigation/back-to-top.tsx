@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpIcon } from "@miroiu.dev/components/illustrations/arrow-up-icon";
 import { cn } from "@miroiu.dev/utils/cn";
 import { prefersReducedMotion } from "@miroiu.dev/utils/prefers-reduced-motion";
 
@@ -30,18 +31,7 @@ export function BackToTop({ className }: BackToTopProps) {
         className,
       )}
     >
-      <svg
-        viewBox="0 0 36 36"
-        aria-hidden
-        className="w-[55%]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={4.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M18 31V5M5 18 18 5l13 13" />
-      </svg>
+      <ArrowUpIcon className="w-[55%]" />
     </button>
   );
 }

@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { CoffeeCup } from "@miroiu.dev/components/illustrations/coffee-cup";
+import { FooterUnderline } from "@miroiu.dev/components/illustrations/footer-underline";
 import { WavingMascot } from "@miroiu.dev/components/illustrations/waving-mascot";
 import { BackToTop } from "./back-to-top";
 
@@ -23,15 +24,7 @@ export async function Footer() {
             Thanks for{" "}
             <span className="relative inline-block">
               stopping by!
-              <svg
-                viewBox="0 0 300 18"
-                aria-hidden
-                className="absolute bottom-[-0.2em] left-0 w-full fill-none stroke-yellow"
-                strokeWidth={6}
-                strokeLinecap="round"
-              >
-                <path d="M4 13Q126 0 296 6Q197 5 77 15" />
-              </svg>
+              <FooterUnderline className="absolute bottom-[-0.2em] left-0 w-full" />
             </span>
           </p>
 
