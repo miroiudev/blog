@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@miroiu.dev/constants/site";
 import { Footer } from "@miroiu.dev/components/navigation/footer";
 import { Navbar } from "@miroiu.dev/components/navigation/navbar";
 import { fontVariables } from "@miroiu.dev/assets/fonts";
 import "@miroiu.dev/styles/globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Gabriel Miroiu | Fullstack Developer",
     template: "%s | Gabriel Miroiu",
