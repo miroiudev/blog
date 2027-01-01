@@ -1,0 +1,46 @@
+@theme {
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes notice-pop {
+  0%,
+  20% {
+    transform: translateY(3px) rotate(-13deg) scale(0.74);
+  }
+  68% {
+    transform: rotate(5deg) scale(1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility error-notice {
+  svg {
+    transform-origin: 50% 65%;
+  }
+
+  &[aria-hidden="true"] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  @variant motion-safe {
+    transition:
+      opacity 200ms ease,
+      translate 240ms var(--ease-settle),
+      visibility 0s;
+
+    &[aria-hidden="true"] {
+      transition:
+        opacity 170ms ease,
+        translate 170ms ease-in,
+        visibility 0s 170ms;
+    }
+
+    &[aria-hidden="false"] svg {
+      animation: notice-pop 320ms var(--ease-settle) both;
+    }
+  }
+}
