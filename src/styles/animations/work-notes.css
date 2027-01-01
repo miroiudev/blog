@@ -1,0 +1,56 @@
+@keyframes alarm-ring {
+  20%,
+  60% {
+    rotate: -7deg;
+  }
+  40%,
+  80% {
+    rotate: 7deg;
+  }
+}
+
+@utility work-note-part {
+  @variant motion-safe {
+    transition:
+      translate 320ms ease,
+      rotate 320ms ease;
+  }
+}
+
+@utility paint-roller {
+  @variant motion-safe {
+    @variant group-hover {
+      translate: 0 -10px;
+    }
+  }
+}
+
+@utility alarm-clock {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: alarm-ring 460ms ease-in-out;
+    }
+  }
+}
+
+@utility policy-shield {
+  transform-origin: 73px 70px;
+
+  @variant motion-safe {
+    @variant group-hover {
+      translate: 3px -4px;
+      rotate: -9deg;
+    }
+  }
+}
+
+@utility bug-magnifier {
+  @variant motion-safe {
+    @variant group-hover {
+      translate: -8px 4px;
+      rotate: 7deg;
+    }
+  }
+}

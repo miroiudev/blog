@@ -1,0 +1,16 @@
+@keyframes eye-blink {
+  45% {
+    transform: scaleY(0.08);
+  }
+}
+
+@utility blink-eyes {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    @variant group-hover {
+      animation: eye-blink var(--blink-duration, 450ms)
+        var(--blink-easing, ease);
+    }
+  }
+}

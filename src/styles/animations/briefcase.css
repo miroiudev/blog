@@ -1,0 +1,15 @@
+@utility briefcase-case {
+  @variant motion-safe {
+    @variant group-hover {
+      transform: translateY(-9px) rotate(-7deg);
+    }
+  }
+}
+
+@utility briefcase-spark {
+  @variant motion-safe {
+    @variant group-hover {
+      transform: rotate(45deg) scale(1.2);
+    }
+  }
+}
