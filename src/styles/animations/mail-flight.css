@@ -1,0 +1,9 @@
+@theme {
+  --animate-trail-drift: trail-drift 1.8s linear infinite;
+
+  @keyframes trail-drift {
+    to {
+      stroke-dashoffset: -19;
+    }
+  }
+}
