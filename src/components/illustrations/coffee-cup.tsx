@@ -1,4 +1,8 @@
-export function CoffeeCup({ className }: { className?: string }) {
+interface CoffeeCupProps {
+  className?: string;
+}
+
+export function CoffeeCup({ className }: CoffeeCupProps) {
   return (
     <svg
       viewBox="0 0 42 42"

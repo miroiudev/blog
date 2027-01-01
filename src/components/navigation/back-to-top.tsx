@@ -9,7 +9,11 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
 }
 
-export function BackToTop({ className }: { className?: string }) {
+interface BackToTopProps {
+  className?: string;
+}
+
+export function BackToTop({ className }: BackToTopProps) {
   return (
     <button
       type="button"

@@ -6,7 +6,11 @@ import { MARK_PATH } from "./mark-path";
 
 const VISIBLE_RATIO = 0.65;
 
-export function WavingMascot({ className }: { className?: string }) {
+interface WavingMascotProps {
+  className?: string;
+}
+
+export function WavingMascot({ className }: WavingMascotProps) {
   const ref = useRef<SVGSVGElement>(null);
   const [isWaving, setIsWaving] = useState(false);
 

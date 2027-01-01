@@ -1,6 +1,10 @@
 import { cn } from "@miroiu.dev/utils/cn";
 
-export function Envelope({ className }: { className?: string }) {
+interface EnvelopeProps {
+  className?: string;
+}
+
+export function Envelope({ className }: EnvelopeProps) {
   return (
     <svg
       viewBox="0 0 32 32"

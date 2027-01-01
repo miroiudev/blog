@@ -11,8 +11,8 @@ export const buttonVariants = cva([
   "hover:after:absolute hover:after:-inset-[7px] hover:after:rounded-[inherit]",
 ]);
 
-type ButtonProps = ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants>;
+interface ButtonProps
+  extends ComponentProps<"button">, VariantProps<typeof buttonVariants> {}
 
 export function Button({ className, type = "button", ...props }: ButtonProps) {
   return (

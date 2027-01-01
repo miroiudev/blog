@@ -30,10 +30,10 @@ const navbarItem = cva(
   },
 );
 
-type NavbarItemProps = VariantProps<typeof navbarItem> & {
+interface NavbarItemProps extends VariantProps<typeof navbarItem> {
   href: string;
   children: ReactNode;
-};
+}
 
 export function NavbarItem({ href, variant, children }: NavbarItemProps) {
   const isCurrent = usePathname() === href;

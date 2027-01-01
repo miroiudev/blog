@@ -43,7 +43,11 @@ const WORDMARK_GLYPHS = [
   },
 ];
 
-export function Logo({ className }: { className?: string }) {
+interface LogoProps {
+  className?: string;
+}
+
+export function Logo({ className }: LogoProps) {
   return (
     <svg viewBox="0 0 440 104" aria-hidden className={className}>
       <g transform="rotate(-7 50 50)">
