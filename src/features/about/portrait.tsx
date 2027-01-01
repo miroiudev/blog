@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import portrait from "@miroiu.dev/assets/images/portrait.png";
+import portrait from "@miroiu.dev/assets/images/portrait.webp";
 import { CodeWindow } from "@miroiu.dev/components/illustrations/code-window";
 import { Star } from "@miroiu.dev/components/illustrations/star";
 
@@ -14,6 +14,8 @@ export function Portrait() {
             alt="Illustrated portrait of Gabriel Miroiu"
             sizes="(max-width: 760px) 440px, 510px"
             preload
+            fetchPriority="high"
+            decoding="sync"
             className="absolute bottom-[-1%] left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2"
           />
         </div>
