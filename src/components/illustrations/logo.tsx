@@ -1,4 +1,4 @@
-import { MascotHead } from "./mascot-head";
+import { Mascot } from "./mascot";
 
 const WORDMARK_GLYPHS = [
   {
@@ -50,7 +50,11 @@ interface LogoProps {
 export function Logo({ className }: LogoProps) {
   return (
     <svg viewBox="0 0 440 104" aria-hidden className={className}>
-      <MascotHead wink="hold" />
+      <Mascot.Head>
+        <Mascot.MarkShadow />
+        <Mascot.Mark />
+        <Mascot.Face wink="hold" />
+      </Mascot.Head>
       <g className="fill-ink" transform="translate(113 74) scale(0.065 -0.065)">
         {WORDMARK_GLYPHS.map(({ x, d }) => (
           <path key={x} d={d} transform={`translate(${x} 0)`} />

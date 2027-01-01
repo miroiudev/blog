@@ -1,5 +1,5 @@
+import { Mascot } from "@miroiu.dev/components/illustrations/mascot";
 import { cn } from "@miroiu.dev/utils/cn";
-import { MascotHead } from "./mascot-head";
 
 interface BriefcaseProps {
   className?: string;
@@ -80,7 +80,11 @@ export function Briefcase({ className }: BriefcaseProps) {
               className="fill-paper"
             />
             <g transform="translate(138 81) scale(.66)">
-              <MascotHead wink="once" />
+              <Mascot.Head>
+                <Mascot.MarkShadow />
+                <Mascot.Mark />
+                <Mascot.Face wink="once" />
+              </Mascot.Head>
             </g>
           </g>
           <g transform="rotate(9 250 132)">

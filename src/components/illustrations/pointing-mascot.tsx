@@ -1,6 +1,5 @@
+import { Mascot } from "@miroiu.dev/components/illustrations/mascot";
 import { cn } from "@miroiu.dev/utils/cn";
-import { MascotHead } from "./mascot-head";
-import { MascotLimbs } from "./mascot-limbs";
 
 const GESTURE =
   "origin-[179px_100px] sm:translate-x-3 sm:-translate-y-0.75 sm:rotate-13";
@@ -26,11 +25,15 @@ export function PointingMascot({ className }: PointingMascotProps) {
         ry="6"
         className="fill-ink stroke-none"
       />
-      <MascotLimbs />
+      <Mascot.Limbs />
       <path d="M179 100Q206 147 246 123" strokeWidth={11} className={GESTURE} />
 
       <g transform="translate(39 10) scale(1.7)">
-        <MascotHead wink="hold" />
+        <Mascot.Head>
+          <Mascot.MarkShadow />
+          <Mascot.Mark />
+          <Mascot.Face wink="hold" />
+        </Mascot.Head>
       </g>
 
       <g className={GESTURE}>

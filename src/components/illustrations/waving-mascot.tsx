@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@miroiu.dev/utils/cn";
-import { MARK_PATH } from "./mark-path";
-import { MascotFace } from "./mascot-face";
-import { MascotLimbs } from "./mascot-limbs";
+import { Mascot } from "./mascot";
 
 const VISIBLE_RATIO = 0.65;
 
@@ -46,16 +44,14 @@ export function WavingMascot({ className }: WavingMascotProps) {
         strokeWidth={11}
         className="stroke-paper"
       />
-      <MascotLimbs className="stroke-paper" />
+      <Mascot.Limbs className="stroke-paper" />
 
-      <g transform="translate(39 10) scale(1.7) rotate(-7 50 50)">
-        <path
-          d={MARK_PATH}
-          className="fill-yellow stroke-paper"
-          strokeWidth={10}
-        />
-        <path d={MARK_PATH} className="fill-yellow" strokeWidth={4.2} />
-        <MascotFace />
+      <g transform="translate(39 10) scale(1.7)">
+        <Mascot.Head>
+          <Mascot.MarkOutline />
+          <Mascot.Mark />
+          <Mascot.Face />
+        </Mascot.Head>
       </g>
 
       <g transform="translate(48 0)">
