@@ -1,0 +1,344 @@
+---
+title: 7 React Mistakes and How to Fix Them
+description: Seven mistakes I’ve come across at work, why they cause trouble, and what to write instead.
+topic: Code
+cover: mistakes
+publishedAt: "2023-10-14"
+---
+
+import { CheckMark } from "@miroiu.dev/features/post/illustrations/check-mark";
+import { CrossMark } from "@miroiu.dev/features/post/illustrations/cross-mark";
+import { LightBulb } from "@miroiu.dev/features/post/illustrations/light-bulb";
+
+React is a very powerful library for creating UI. With this power, you are responsible for crafting readable and bug-free code, which means that you have to keep up with best practices and patterns. The easiest way to become a better developer is to learn from your mistakes, or even other people’s.
+
+These are the mistakes we’ll fix:
+
+1. Wrapping an event handler that takes no arguments.
+2. Using `useEffect` to transform data for rendering.
+3. Resetting the state of a component using `useEffect`.
+4. Not using `key` in lists.
+5. Modifying the state value directly.
+6. Not using the previous state when updating state.
+7. Forgetting to clean up side effects in `useEffect`.
+
+## 1. Wrapping an event handler that takes no arguments
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="App.tsx">
+
+```tsx
+export function App() {
+  const [clapped, setClapped] = useState(false);
+
+  const clap = () => setClapped(true);
+
+  return (
+    <div>
+      <p>Support this author: {clapped ? "yes" : "no"}</p>
+      <button onClick={(event) => clap()}>Clap</button>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="App.tsx">
+
+```tsx
+export function App() {
+  const [clapped, setClapped] = useState(false);
+
+  const clap = () => setClapped(true);
+
+  return (
+    <div>
+      <p>Support this author: {clapped ? "yes" : "no"}</p>
+      <button onClick={clap}>Clap</button>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+The wrapper isn’t a bug, just noise. We can simply provide the function, without calling it. React will call it with the event object as an argument, and because our function takes no arguments, the event object is ignored.
+
+Just don’t write `onClick={clap()}`. That calls the function during rendering instead of when the button is clicked.
+
+## 2. Using useEffect to transform data for rendering
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="Form.jsx">
+
+```jsx
+function Form() {
+  const [firstName, setFirstName] = useState("Miroiu");
+  const [lastName, setLastName] = useState("Dev");
+  const [fullName, setFullName] = useState("");
+
+  useEffect(() => {
+    setFullName(firstName + " " + lastName);
+  }, [firstName, lastName]);
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="Form.jsx">
+
+```jsx
+function Form() {
+  const [firstName, setFirstName] = useState("Miroiu");
+  const [lastName, setLastName] = useState("Dev");
+
+  const fullName = firstName + " " + lastName;
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+With the effect, React first renders with an outdated `fullName`, then renders again with the right one. Unnecessary effects can also lead to bugs or even infinite loops in your application. Anything you can calculate from props or state can be a plain variable, which is recalculated on every render.
+
+## 3. Resetting the state of a component using useEffect
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="Form.jsx">
+
+```jsx
+export default function Form({ formId }) {
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    setName("");
+  }, [formId]);
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="Page.jsx">
+
+```jsx
+export default function Page({ formId }) {
+  return <Form key={formId} formId={formId} />;
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+Keys aren’t only for lists. They tell React which component instance it is looking at between renders.
+
+When `formId` changes, our key changes as well. React treats the `Form` with the new key as a different component, so it unmounts the old one and mounts a new one with fresh state. This resets all the state inside `Form`, including its children, and you don’t have to remember to reset each value.
+
+## 4. Not using key in lists
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="UserList.jsx">
+
+```jsx
+export default function UserList({ users }) {
+  return (
+    <ul>
+      {users.map((user) => (
+        <User {...user} />
+      ))}
+    </ul>
+  );
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="UserList.jsx">
+
+```jsx
+export default function UserList({ users }) {
+  return (
+    <ul>
+      {users.map((user) => (
+        <User key={user.id} {...user} />
+      ))}
+    </ul>
+  );
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+Without a `key`, React shows a warning and falls back to the element’s index. This wouldn’t be a problem if `users` never changed, but once we add, remove or reorder items, the index no longer points to the same user. State can then end up on the wrong item, such as text typed into the wrong row.
+
+With a stable and unique `key`, React knows which elements have been added, removed or moved when the list is re-rendered, and it only changes the DOM where needed. Use an id from your data, not the index or a random value.
+
+## 5. Modifying the state value directly
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="User.tsx">
+
+```tsx
+export default function User() {
+  let [name, setName] = useState("");
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    name = event.target.value;
+  };
+
+  return <input value={name} onChange={handleChange} />;
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="User.tsx">
+
+```tsx
+export default function User() {
+  const [name, setName] = useState("");
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setName(event.target.value);
+  };
+
+  return <input value={name} onChange={handleChange} />;
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+Assigning to the variable doesn’t update the state or trigger a re-render, so the input stays empty no matter what you type. React only knows about a change when you call the setter function. Declaring the state with `const` helps too, because the assignment then throws an error instead of silently doing nothing.
+
+The same goes for objects and arrays. Don’t change them in place, pass a new one to the setter.
+
+## 6. Not using the previous state when updating state
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="UserList.tsx">
+
+```tsx
+export default function UserList() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  const addUser = (user: User) => {
+    setUsers([...users, user]);
+  };
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="UserList.tsx">
+
+```tsx
+export default function UserList() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  const addUser = (user: User) => {
+    setUsers((prevUsers) => [...prevUsers, user]);
+  };
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+Inside a render, `users` is a snapshot that never changes. If we call `addUser` twice in the same event handler, both calls start from the same array, so the second update overwrites the first and we lose a user.
+
+When we pass a function, React calls it with the latest state as `prevUsers`, so no update is lost. This is particularly important when multiple updates happen in rapid succession, or when the state is updated from a timer, a subscription or after an `await`.
+
+## 7. Forgetting to clean up side effects in useEffect
+
+### <CrossMark /> The wrong way
+
+<CodeFile name="UserList.tsx">
+
+```tsx
+export default function UserList() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    const handleAddUser = (user: User) => {
+      setUsers((prevUsers) => [...prevUsers, user]);
+    };
+
+    socket.on("add-user", handleAddUser);
+  }, []);
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <CheckMark /> The right way
+
+<CodeFile name="UserList.tsx">
+
+```tsx
+export default function UserList() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    const handleAddUser = (user: User) => {
+      setUsers((prevUsers) => [...prevUsers, user]);
+    };
+
+    socket.on("add-user", handleAddUser);
+
+    return () => {
+      socket.off("add-user", handleAddUser);
+    };
+  }, []);
+
+  // ...
+}
+```
+
+</CodeFile>
+
+### <LightBulb /> Explanation
+
+Forgetting to unsubscribe can lead to unexpected bugs and memory leaks. In this example, every time we leave the page and come back, another subscription to the `add-user` event is added, while the old ones are never removed.
+
+You can notice this right away during development. With Strict Mode on, React runs the effect, its cleanup, and then the effect again. Without a cleanup function we end up with two subscriptions, so `handleAddUser` is called twice for each event and the user is added twice.
+
+It is always a best practice to unsubscribe when possible.

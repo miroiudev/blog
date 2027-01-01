@@ -1,0 +1,590 @@
+---
+title: A Better Way to Fetch Data in React
+description: We’ll start with a plain useEffect, fix its race conditions, turn it into a reusable hook, then see what React Query and SWR do for you.
+topic: Code
+cover: data-fetching
+publishedAt: "2023-09-02"
+---
+
+import Image from "next/image";
+import raceCondition from "@miroiu.dev/assets/images/posts/race-condition.webp";
+import swrFocusRevalidation from "@miroiu.dev/assets/images/posts/swr-focus-revalidation.webp";
+
+Fetching data efficiently in React is quite challenging. Caching, deduplication, revalidation and synchronization between tabs are all hard to get right. Since reinventing the wheel is not optimal, the best choice is usually a library. But first, let’s see which problems it solves.
+
+## Building off of the naive approach
+
+I can guarantee you have seen similar code or are guilty of writing this yourself.
+
+Suppose you have a component with the primary objective of displaying data about a random beer.
+
+<CodeFile name="Beer.tsx">
+
+```tsx
+interface Beer {
+  id: number;
+  brand: string;
+  name: string;
+  yeast: string;
+  malts: string;
+  alcohol: string;
+}
+
+function NaiveDataFetching() {
+  const [beer, setBeer] = useState<Beer>();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://api.example.com/beers/random")
+      .then((res) => res.json())
+      .then((data: Beer) => {
+        setBeer(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setError("Something went wrong");
+        setLoading(false);
+      });
+  }, []);
+
+  if (error) return <div>{error}</div>;
+
+  if (loading) return <div>loading...</div>;
+
+  return (
+    <div>
+      <p>id: {beer?.id}</p>
+      <p>brand: {beer?.brand}</p>
+      <p>name: {beer?.name}</p>
+      <p>yeast: {beer?.yeast}</p>
+      <p>malts: {beer?.malts}</p>
+      <p>alcohol: {beer?.alcohol}</p>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+Before we look at the issues with this code, there is a `useEffect` caveat you should know about. During development, [Strict Mode](https://react.dev/reference/react/StrictMode) runs every effect one extra time when a component mounts: setup, cleanup, then setup again. This helps you find effects that don’t clean up after themselves.
+
+### Fixing race conditions
+
+Our effect has no cleanup function, so in Strict Mode it sends two requests and uses both responses. You can see the data updating twice, which isn’t the desired behavior.
+
+<Figure
+  label="View demonstration of two responses replacing the beer details in succession"
+  caption="Without a cleanup function, the data renders twice"
+>
+  <Image
+    src={raceCondition}
+    alt="After each page reload, the details of one beer appear and are quickly replaced by another"
+    sizes="(max-width: 760px) 100vw, 1036px"
+  />
+</Figure>
+
+This can also cause a “race condition”. Network responses may arrive in a different order than the requests were sent, so an old response can overwrite the latest one. It isn’t only a development problem: it happens in production too, when an effect fetches again because one of its dependencies changed.
+
+So, how can we address this? One way is to introduce a variable named `ignore`, initially set to `false`, and only update the state while it is still `false`. The cleanup function sets it to `true`. React calls it when the component unmounts and before the effect runs again, so every response except the latest one is ignored.
+
+<CodeFile name="cleanup.ts">
+
+```ts
+useEffect(() => {
+  let ignore = false;
+
+  fetch("https://api.example.com/beers/random")
+    .then((res) => res.json())
+    .then((data: Beer) => {
+      if (ignore) return;
+
+      setBeer(data);
+      setLoading(false);
+    })
+    .catch((error) => {
+      if (ignore) return;
+
+      console.error(error);
+      setError("Something went wrong");
+      setLoading(false);
+    });
+
+  return () => {
+    ignore = true;
+  };
+}, []);
+```
+
+</CodeFile>
+
+While this works, there is a minor issue. The first request still runs to completion, we just don’t use its response.
+
+### Introducing AbortController
+
+An [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) lets us cancel a request that is still in progress. This is exactly what we want.
+
+<CodeFile name="abort.ts">
+
+```ts
+useEffect(() => {
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  fetch("https://api.example.com/beers/random", { signal })
+    .then((res) => res.json())
+    .then((data: Beer) => {
+      setBeer(data);
+      setLoading(false);
+    })
+    .catch((error) => {
+      if (signal.aborted) return;
+
+      console.error(error);
+      setError("Something went wrong");
+      setLoading(false);
+    });
+
+  return () => controller.abort();
+}, []);
+```
+
+</CodeFile>
+
+When `abort()` is called, the `fetch()` promise is rejected with a `DOMException` named `AbortError`. We only want to show errors related to fetching the data, so we check `signal.aborted` and skip the ones we caused ourselves.
+
+### Issues regarding this approach
+
+Fetching data in this manner tightly couples the logic to the component. What if we want another beer component that uses this data differently? It also goes against the single responsibility principle, because the component should only be responsible for displaying the data. In the past this was solved with a higher-order component. Now we have custom hooks.
+
+### Using a useFetchBeerData hook
+
+To make the code more reusable, we can extract it into a custom hook.
+
+<CodeFile name="useFetchBeerData.ts">
+
+```ts
+function useFetchBeerData() {
+  const [beer, setBeer] = useState<Beer>();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    fetch("https://api.example.com/beers/random", { signal })
+      .then((res) => res.json())
+      .then((data: Beer) => {
+        setBeer(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        if (signal.aborted) return;
+
+        console.error(error);
+        setError("Something went wrong");
+        setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  return { beer, error, loading };
+}
+
+function BeerDetails() {
+  const { beer, error, loading } = useFetchBeerData();
+
+  // Rest of your component logic
+}
+```
+
+</CodeFile>
+
+This is great. Now we can reuse our fetching logic in any component without copying and pasting the code. There is one issue though: it is too specific. What if we want to fetch something that doesn’t match our `Beer` interface, or that has another URL?
+
+No worries. I got you covered. We can make our hook more generic.
+
+<CodeFile name="useFetch.ts">
+
+```ts
+export function useFetch<T>(
+  fetcher: (signal: AbortSignal) => Promise<T>,
+  deps: DependencyList = [],
+) {
+  const [data, setData] = useState<T>();
+  const [error, setError] = useState<Error>();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    setLoading(true);
+    setError(undefined);
+
+    fetcher(signal)
+      .then((data) => {
+        if (signal.aborted) return;
+
+        setData(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        if (signal.aborted) return;
+
+        setError(error);
+        setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, deps);
+
+  return { data, error, loading };
+}
+```
+
+</CodeFile>
+
+A fetcher is simply a function that we pass to our hook. Its purpose is to decouple the fetching logic from the hook itself, enabling us to provide various implementations. For instance:
+
+<CodeFile name="axios.ts">
+
+```ts
+async function fetchBeer(signal: AbortSignal) {
+  const { data } = await axios.get<Beer>(
+    "https://api.example.com/beers/random",
+    { signal },
+  );
+
+  return data;
+}
+```
+
+</CodeFile>
+
+Or the following:
+
+<CodeFile name="fetch.ts">
+
+```ts
+async function fetchBeer(signal: AbortSignal) {
+  const response = await fetch("https://api.example.com/beers/random", {
+    signal,
+  });
+  const data = await response.json();
+
+  return data as Beer;
+}
+```
+
+</CodeFile>
+
+And simply switch it as needed.
+
+<CodeFile name="Beer.tsx">
+
+```tsx
+function BetterDataFetching() {
+  const { data: beer, error, loading } = useFetch(fetchBeer);
+
+  if (error) return <div>{error.message}</div>;
+
+  // Rest of your component logic
+}
+```
+
+</CodeFile>
+
+The hook skips errors from aborted requests itself, so the component doesn’t have to know whether the fetcher uses `fetch` or Axios.
+
+What does the `deps` parameter do? It lets us fetch the data again when something it depends on changes. For example, if we filter by a `budget` from the query string, we want our data to be updated whenever it changes:
+
+<CodeFile name="Beers.tsx">
+
+```tsx
+const { data: beers } = useFetch(
+  (signal) => fetchBeersByBudget(budget, signal),
+  [budget],
+);
+```
+
+</CodeFile>
+
+React’s lint rules can’t check a list passed in like this, so make sure it has every value your fetcher uses.
+
+This code is far better than what we started with, and it works well for simple projects that don’t need all the benefits of a library. It proved to be valuable during the project I worked on in my summer internship at Roweb.
+
+## React Query
+
+React Query, now part of TanStack Query, is hands down one of the best libraries for managing server state. It works amazingly well out of the box, with zero config, and can be customized to your liking as your application grows.
+
+Let’s see how we can use it in our example. First, install it into your project:
+
+```bash
+npm i @tanstack/react-query
+```
+
+Then wrap your application with the `QueryClientProvider`. If you skip this step, React Query won’t work.
+
+<CodeFile name="App.tsx">
+
+```tsx
+const queryClient = new QueryClient();
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ReactQueryFetching />
+    </QueryClientProvider>
+  );
+}
+```
+
+</CodeFile>
+
+Now you can easily fetch your data.
+
+<CodeFile name="ReactQueryFetching.tsx">
+
+```tsx
+function ReactQueryFetching() {
+  const {
+    data: beer,
+    error,
+    isPending,
+  } = useQuery({
+    queryKey: ["beer"],
+    queryFn: ({ signal }) => fetchBeer(signal),
+  });
+
+  if (isPending) return <div>loading...</div>;
+
+  if (error) return <div>{error.message}</div>;
+
+  return (
+    <div>
+      <p>id: {beer.id}</p>
+      <p>brand: {beer.brand}</p>
+      <p>name: {beer.name}</p>
+      <p>yeast: {beer.yeast}</p>
+      <p>malts: {beer.malts}</p>
+      <p>alcohol: {beer.alcohol}</p>
+    </div>
+  );
+}
+```
+
+</CodeFile>
+
+The `useQuery` hook handles various aspects of data fetching, including caching, request deduplication, revalidation, and more.
+
+The `queryKey` is an array that can contain strings, numbers, and objects. It identifies your data in the cache, so include every value the query depends on. The order of the keys inside an object doesn’t matter, but the order of the items in the array does.
+
+<CodeFile name="queryKeys.ts">
+
+```ts
+// These are the same
+useQuery({ queryKey: ["beers", { brand, page }] /* ... */ });
+useQuery({ queryKey: ["beers", { page, brand }] /* ... */ });
+
+// These are not
+useQuery({ queryKey: ["beers", brand, page] /* ... */ });
+useQuery({ queryKey: ["beers", page, brand] /* ... */ });
+```
+
+</CodeFile>
+
+The `queryFn` is where you define the logic for fetching the data. It is the same concept as the fetcher from our custom hook. React Query passes it an object that includes an abort `signal`, which we hand over to `fetchBeer`.
+
+### Handling errors with React Query
+
+A query function can be any function that returns a promise, which should either resolve with the data or throw an error. Be careful with `fetch`: it doesn’t throw for responses like 404 or 500, so we have to check `response.ok` ourselves.
+
+<CodeFile name="fetchBeer.ts">
+
+```ts
+async function fetchBeer(signal?: AbortSignal) {
+  const response = await fetch("https://api.example.com/beers/random", {
+    signal,
+  });
+
+  if (!response.ok) {
+    // This ends up in the error state of our query
+    throw new Error("Could not load the beer");
+  }
+
+  const data = await response.json();
+
+  return data as Beer;
+}
+```
+
+</CodeFile>
+
+By default, React Query retries a failed query three times before it shows the error.
+
+### Mutating data with React Query
+
+Imagine we display a list of beers, and we want to save a new one to the database and update the user interface when a form is submitted. We provide a mutation function, then invalidate the query key so React Query fetches the list again.
+
+<CodeFile name="AddBeer.tsx">
+
+```tsx
+async function addBeer(newBeer: FormData) {
+  const response = await fetch("https://api.example.com/beers", {
+    method: "POST",
+    body: newBeer,
+  });
+
+  if (!response.ok) throw new Error("Could not add the beer");
+
+  const data = await response.json();
+
+  return data as Beer;
+}
+
+function AddBeer() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: addBeer,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["beers"] }),
+  });
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    mutation.mutate(new FormData(event.currentTarget));
+  };
+
+  return <form onSubmit={handleSubmit}>{/* ... */}</form>;
+}
+```
+
+</CodeFile>
+
+This is all you need to get started. If you want to read more, visit the [React Query documentation](https://tanstack.com/query/latest/docs/framework/react/overview).
+
+## SWR
+
+SWR is a small library of React hooks for data fetching and caching. Its name comes from stale-while-revalidate, a caching strategy that shows the cached (stale) data first, then fetches the latest version in the background.
+
+Install it into your project:
+
+```bash
+npm i swr
+```
+
+Then you can import `useSWR` and start using it inside any function component. No provider is needed.
+
+<CodeFile name="SwrFetching.tsx">
+
+```tsx
+import useSWR from "swr";
+
+function SwrFetching() {
+  const { data: beer, error, isLoading } = useSWR("beer", () => fetchBeer());
+
+  if (error) return <div>failed to load</div>;
+
+  if (isLoading) return <div>loading...</div>;
+
+  return <div>Brand: {beer?.brand}</div>;
+}
+```
+
+</CodeFile>
+
+The first parameter is a key used to cache your data, just like in React Query. The second one is a fetcher function, where you define the logic for fetching the data. The third one is an optional object of options.
+
+<CodeFile name="useSWR.ts">
+
+```ts
+const { data, error, isLoading, isValidating, mutate } = useSWR(
+  key,
+  fetcher,
+  options,
+);
+```
+
+</CodeFile>
+
+By default, the key is passed to the fetcher as its argument, so a URL makes a handy key. The following three expressions are equivalent:
+
+<CodeFile name="keys.ts">
+
+```ts
+useSWR("/api/beer", () => fetcher("/api/beer"));
+useSWR("/api/beer", (url) => fetcher(url));
+useSWR("/api/beer", fetcher);
+```
+
+</CodeFile>
+
+This is also why we wrapped `fetchBeer` in a function earlier. Otherwise, it would receive the key instead of an abort signal.
+
+An excellent feature offered by this library is its automatic data revalidation when you refocus a page or switch between tabs. React Query does this too, once the data is stale.
+
+<Figure
+  label="View demonstration of SWR refreshing the data when a window regains focus"
+  caption="Animation from the official SWR documentation"
+>
+  <Image
+    src={swrFocusRevalidation}
+    alt="Logging in or out in one browser window updates the other window as soon as it regains focus"
+    sizes="(max-width: 760px) 100vw, 1240px"
+  />
+</Figure>
+
+### Handling errors with SWR
+
+This works the same way as in React Query. If the fetcher throws an error, the hook returns it as `error`, so we can reuse the `fetchBeer` function that checks `response.ok`.
+
+### Mutating data with SWR
+
+Let’s add a beer to the list again. The `mutate` function returned by `useSWR` only changes the cached data, it doesn’t save anything to the server. So we first send the new beer with the same `addBeer` function, then add the result to the list.
+
+<CodeFile name="AddBeer.tsx">
+
+```tsx
+function AddBeer() {
+  const { mutate } = useSWR("beers", () => fetchBeers());
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const newBeer = await addBeer(new FormData(event.currentTarget));
+
+    mutate((beers = []) => [...beers, newBeer]);
+  };
+
+  return <form onSubmit={handleSubmit}>{/* ... */}</form>;
+}
+```
+
+</CodeFile>
+
+The new beer shows up immediately, and SWR then fetches the list again to make sure it matches the server. We don’t have to pass a key, because this `mutate` is already bound to the key of its `useSWR` hook.
+
+### Revalidation
+
+When you call the bound `mutate()` without any data, it fetches the data again. To do this from a component that doesn’t use the same `useSWR` hook, get the global `mutate` from `useSWRConfig` and pass it the key.
+
+<CodeFile name="RevalidateButton.tsx">
+
+```tsx
+import { useSWRConfig } from "swr";
+
+function RevalidateButton() {
+  const { mutate } = useSWRConfig();
+
+  // Tells every mounted useSWR hook with this key to revalidate
+  return <button onClick={() => mutate("beer")}>Revalidate</button>;
+}
+```
+
+</CodeFile>
+
+This is all you need to get started with SWR. If you want to read more, visit the [SWR documentation](https://swr.vercel.app/docs/getting-started).
