@@ -1,0 +1,25 @@
+@utility passport-book {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: rotate(-5deg) translateX(-6px);
+    }
+  }
+}
+
+@utility passport-plane {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: translate(19px, -13px) rotate(-8deg);
+    }
+  }
+}
+
+@utility passport-route {
+  @variant motion-safe {
+    transition: stroke-dashoffset 650ms ease;
+
+    @variant group-engaged {
+      stroke-dashoffset: -42;
+    }
+  }
+}

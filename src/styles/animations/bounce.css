@@ -1,0 +1,14 @@
+@theme {
+  --ease-bounce: cubic-bezier(0.22, 1.55, 0.4, 1);
+}
+
+@utility bounce-part {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    transition:
+      transform 380ms var(--ease-bounce),
+      fill 200ms,
+      stroke 200ms;
+  }
+}

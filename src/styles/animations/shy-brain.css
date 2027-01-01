@@ -1,0 +1,57 @@
+@theme {
+  --animate-heartbeat: heartbeat 800ms ease-in-out;
+  --animate-blink: blink 360ms ease 130ms;
+
+  @keyframes heartbeat {
+    35%,
+    70% {
+      scale: 1.18;
+    }
+    52% {
+      scale: 0.95;
+    }
+  }
+
+  @keyframes blink {
+    38%,
+    58% {
+      scale: 1 0.15;
+    }
+  }
+}
+
+@utility brain-body {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: translateY(4px) rotate(-10deg);
+    }
+  }
+}
+
+@utility brain-heart {
+  @variant motion-safe {
+    @variant group-engaged {
+      @apply animate-heartbeat;
+      transform: translate(4px, -6px) scale(1.2);
+    }
+  }
+}
+
+@utility brain-blush {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: scale(1.05);
+      stroke: #dd185a;
+    }
+  }
+}
+
+@utility brain-eyes {
+  @apply origin-center transform-fill;
+
+  @variant motion-safe {
+    @variant group-engaged {
+      @apply animate-blink;
+    }
+  }
+}

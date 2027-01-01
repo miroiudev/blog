@@ -1,0 +1,16 @@
+@utility arm-flex {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: translateY(-3px) rotate(4deg) scale(1.07);
+    }
+  }
+}
+
+@utility arm-bolt {
+  @variant motion-safe {
+    @variant group-engaged {
+      transform: translate(1px, -5px) rotate(-12deg) scale(1.2);
+      fill: var(--pink);
+    }
+  }
+}

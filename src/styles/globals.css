@@ -7,6 +7,11 @@
 @import "./animations/envelope.css";
 @import "./animations/wave.css";
 @import "./animations/float.css";
+@import "./animations/bounce.css";
+@import "./animations/flexed-arm.css";
+@import "./animations/game-controller.css";
+@import "./animations/passport.css";
+@import "./animations/shy-brain.css";
 
 @theme inline {
   --font-sans: var(--font-dm-sans), Arial, sans-serif;

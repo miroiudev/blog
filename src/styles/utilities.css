@@ -6,3 +6,7 @@
     width: min(86%, 1180px);
   }
 }
+
+@utility sticker-shadow {
+  filter: drop-shadow(4px 5px var(--ink));
+}
