@@ -11,7 +11,7 @@
     --tw-prose-code: var(--ink);
     --tw-prose-hr: var(--ink);
 
-    @apply max-w-none text-lg/[1.68] font-medium wrap-anywhere md:text-xl/[1.68];
+    @apply max-w-none text-lg/[1.68] font-medium text-pretty wrap-anywhere md:text-xl/[1.68];
 
     & > p {
       margin-block: 0 1.12em;

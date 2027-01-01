@@ -48,7 +48,7 @@ export function Header({ post }: HeaderProps) {
   return (
     <header className="wrap-anywhere">
       <Title>{title}</Title>
-      <p className="mb-5.75 text-[clamp(19px,2vw,21px)]/[1.38] tracking-tight text-balance">
+      <p className="mb-5.75 text-[clamp(19px,2vw,21px)]/[1.38] tracking-tight text-pretty">
         {description}
       </p>
 
