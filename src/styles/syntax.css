@@ -1,0 +1,13 @@
+:root {
+  --sh-keyword: var(--pink);
+  --sh-string: var(--mint);
+  --sh-class: var(--paper);
+  --sh-identifier: var(--paper);
+  --sh-property: var(--paper);
+  --sh-entity: var(--blue);
+  --sh-jsxliterals: var(--paper);
+  --sh-sign: var(--paper);
+  --sh-comment: #aaa49a;
+  --sh-break: var(--paper);
+  --sh-space: var(--paper);
+}

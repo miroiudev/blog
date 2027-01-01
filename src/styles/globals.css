@@ -4,6 +4,8 @@
 @import "./scrollbar.css";
 @import "./utilities.css";
 @import "./animations.css";
+@import "./prose.css";
+@import "./syntax.css";
 
 @theme inline {
   --font-sans: var(--font-dm-sans), Arial, sans-serif;

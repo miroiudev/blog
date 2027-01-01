@@ -1,0 +1,107 @@
+@plugin "@tailwindcss/typography";
+
+@utility prose-post {
+  &.prose {
+    --tw-prose-body: var(--ink);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-links: var(--ink);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-quotes: var(--ink);
+    --tw-prose-captions: var(--ink);
+    --tw-prose-code: var(--ink);
+    --tw-prose-hr: var(--ink);
+
+    @apply max-w-none text-lg/[1.68] font-medium wrap-anywhere md:text-xl/[1.68];
+
+    & > p {
+      margin-block: 0 1.12em;
+    }
+
+    & > :is(h2, h3) {
+      @apply font-display text-[29px]/[1.15] font-extrabold tracking-[-0.04em] text-balance;
+      margin-block: 2em 0.65em;
+      scroll-margin-top: 32px;
+    }
+
+    & > h2 {
+      @apply flex items-start gap-2.25 text-[clamp(28px,3vw,38px)]/[1.15] md:items-center md:gap-3;
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & :where(p, li) a {
+      @apply font-bold underline decoration-pink decoration-3 underline-offset-4 hover:decoration-ink focus-visible:decoration-ink;
+    }
+
+    & strong {
+      font-weight: 820;
+    }
+
+    & :is(ul, ol) {
+      list-style: none;
+      margin-block: 24px 30px;
+      padding: 0;
+      counter-reset: steps;
+    }
+
+    & li {
+      position: relative;
+      margin-block: 0 14px;
+      padding-inline-start: 28px;
+      counter-increment: steps;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.62em;
+        left: 3px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+    }
+
+    & ol > li {
+      margin-bottom: 22px;
+      padding-inline-start: 52px;
+
+      &::before {
+        @apply top-0 left-0 box-border grid size-8.5 place-items-center border-2 border-ink bg-yellow font-display text-lg/normal font-extrabold shadow-[2px_2px_0_var(--ink)];
+        content: counter(steps);
+      }
+    }
+
+    & > blockquote {
+      @apply relative my-8 border-l-6 border-pink py-2.5 pl-12.5 font-display text-[clamp(23px,2vw,30px)]/[1.26] font-[750] tracking-tight not-italic md:pl-20;
+
+      &::before {
+        @apply absolute -top-px left-2 text-[60px] text-pink md:-top-2 md:left-4.5 md:text-[85px];
+        content: "“";
+        -webkit-text-stroke: 2px var(--ink);
+        text-shadow: 2px 2px var(--ink);
+      }
+
+      & > p {
+        margin: 0;
+
+        &::before,
+        &::after {
+          content: none;
+        }
+      }
+    }
+
+    & code:not(:where(.not-prose *)) {
+      @apply rounded-[5px] border-[1.3px] border-ink bg-[#e5deff] px-[0.27em] py-[0.08em] font-mono text-[0.84em]/[1.6] font-medium;
+      box-decoration-break: clone;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+  }
+}
