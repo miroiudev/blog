@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@miroiu.dev/components/navigation/footer";
 import { Navbar } from "@miroiu.dev/components/navigation/navbar";
-import { fontVariables } from "@miroiu.dev/styles/fonts";
+import { fontVariables } from "@miroiu.dev/assets/fonts";
 import "@miroiu.dev/styles/globals.css";
 
 export const metadata: Metadata = {

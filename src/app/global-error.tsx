@@ -1,7 +1,7 @@
 "use client";
 
 import { ServerError } from "@miroiu.dev/components/application/server-error";
-import { fontVariables } from "@miroiu.dev/styles/fonts";
+import { fontVariables } from "@miroiu.dev/assets/fonts";
 import "@miroiu.dev/styles/globals.css";
 
 function reloadPage() {
