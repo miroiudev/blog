@@ -24,7 +24,7 @@ function TopicLink({ topic, isSelected, isDisabled }: TopicLinkProps) {
   const linkProps = {
     "aria-current": isSelected || undefined,
     className: cn(
-      "inline-flex items-center justify-center gap-1.25 rounded-[30px] border-2 border-ink bg-surface px-2.5 py-1.5 text-[13px] font-[750] max-[360px]:px-1.75 md:px-3 md:py-1.75 md:text-[15px] lg:gap-1.75 lg:px-4.5 touch:min-h-11 touch:min-w-11",
+      "inline-flex items-center justify-center gap-1.5 rounded-[30px] border-2 border-ink bg-surface px-3.25 py-1.5 text-[13px] font-[750] max-[360px]:gap-1.25 max-[360px]:px-2.25 md:gap-1.25 md:px-3 md:py-1.75 md:text-[15px] lg:gap-1.75 lg:px-4.5 touch:min-h-11 touch:min-w-11",
       "motion-safe:transition-[background-color] motion-safe:duration-160",
       topic ? HOVER_TINTS[topic] : "[--tint:var(--pink)]",
       isSelected &&
@@ -39,7 +39,7 @@ function TopicLink({ topic, isSelected, isDisabled }: TopicLinkProps) {
         <span
           aria-hidden
           className={cn(
-            "box-content size-2.25 shrink-0 rounded-full border-[1.5px] border-ink max-[371px]:hidden",
+            "box-content size-2.25 shrink-0 rounded-full border-[1.5px] border-ink",
             TOPIC_BACKGROUNDS[topic],
           )}
         />
@@ -73,7 +73,7 @@ export function TopicFilters({ selectedTopic, isDisabled }: TopicFiltersProps) {
     <nav
       aria-label="Post topics"
       className={cn(
-        "flex w-full flex-wrap items-center gap-1.25 max-[360px]:gap-1 md:w-auto md:gap-1.5 lg:gap-2.5",
+        "flex w-full flex-wrap items-center gap-2 max-[360px]:gap-1.25 md:w-auto md:gap-1.5 lg:gap-2.5",
         isDisabled && "pointer-events-none opacity-45",
       )}
     >
