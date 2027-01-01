@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Envelope } from "@miroiu.dev/components/illustrations/envelope";
 import { Logo } from "@miroiu.dev/components/illustrations/logo";
-import { NavbarItem } from "./navbar-item";
+import * as NavbarLink from "./navbar-link";
 
-const NAV_ITEMS = [
+const NAVBAR_LINKS = [
   { href: "/", label: "Blog" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
@@ -26,17 +26,17 @@ export function Navbar() {
           aria-label="Main"
           className="flex items-center font-[750] max-md:order-last max-md:w-full max-md:justify-between max-md:text-[15px] md:gap-6 lg:gap-10"
         >
-          {NAV_ITEMS.map(({ href, label }) => (
-            <NavbarItem key={href} href={href}>
+          {NAVBAR_LINKS.map(({ href, label }) => (
+            <NavbarLink.Text key={href} href={href}>
               {label}
-            </NavbarItem>
+            </NavbarLink.Text>
           ))}
         </nav>
 
-        <NavbarItem href="/contact" variant="button">
+        <NavbarLink.Button href="/contact">
           Let’s talk
           <Envelope className="size-5 -rotate-9 overflow-visible md:size-6.75" />
-        </NavbarItem>
+        </NavbarLink.Button>
       </div>
     </header>
   );
