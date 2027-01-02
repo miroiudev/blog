@@ -51,7 +51,7 @@ export function PortraitImage({
         className={cn(
           className,
           blurClassName,
-          "motion-safe:transition-opacity motion-safe:duration-500 noscript:hidden",
+          "select-none motion-safe:transition-opacity motion-safe:duration-500 noscript:hidden",
           isLoaded ? "opacity-0" : "animate-portrait-preview",
         )}
       />
@@ -65,7 +65,7 @@ export function PortraitImage({
         decoding="sync"
         onLoad={() => setIsLoaded(true)}
         className={cn(
-          "motion-safe:transition-[filter] motion-safe:duration-500",
+          "select-none motion-safe:transition-[filter] motion-safe:duration-500",
           className,
           isSlow && !isLoaded && blurClassName,
         )}
