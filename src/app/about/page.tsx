@@ -5,6 +5,9 @@ import { Hero } from "@miroiu.dev/features/about/components/hero";
 
 export const metadata: Metadata = {
   title: "About",
+  description:
+    "Gabriel Miroiu is a Fullstack Developer based in Romania, writing about software development, design, and lessons learned along the way.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

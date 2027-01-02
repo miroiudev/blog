@@ -5,6 +5,9 @@ import { MailFlight } from "@miroiu.dev/features/contact/illustrations/mail-flig
 
 export const metadata: Metadata = {
   title: "Let’s talk",
+  description:
+    "I’m open to Fullstack Developer roles. Have a team in mind or a question about a post? Say hello.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

@@ -7,6 +7,9 @@ import { TechStack } from "@miroiu.dev/features/experience/components/tech-stack
 
 export const metadata: Metadata = {
   title: "Experience",
+  description:
+    "From freelance websites to software that powers the travel industry.",
+  alternates: { canonical: "/experience" },
 };
 
 export default function ExperiencePage() {

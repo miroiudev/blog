@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@miroiu.dev/constants/site";
+import { SITE_NAME, SITE_URL } from "@miroiu.dev/constants/site";
 import { Footer } from "@miroiu.dev/components/navigation/footer";
 import { Navbar } from "@miroiu.dev/components/navigation/navbar";
 import { fontVariables } from "@miroiu.dev/assets/fonts";
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     template: "%s | Gabriel Miroiu",
   },
   description: "Gabriel Miroiu’s blog and developer portfolio.",
+  openGraph: { type: "website", siteName: SITE_NAME },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
