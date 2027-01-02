@@ -1,0 +1,9 @@
+@theme {
+  --animate-portrait-preview: portrait-preview 100ms ease-out 150ms backwards;
+
+  @keyframes portrait-preview {
+    from {
+      opacity: 0;
+    }
+  }
+}

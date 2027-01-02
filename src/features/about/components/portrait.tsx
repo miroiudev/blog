@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import portrait from "@miroiu.dev/assets/images/portrait.webp";
 import { Star } from "@miroiu.dev/components/illustrations/star";
+import { PortraitImage } from "@miroiu.dev/components/ui/portrait-image";
 import { CodeWindow } from "@miroiu.dev/features/about/illustrations/code-window";
 import { usePauseOffscreen } from "@miroiu.dev/hooks/use-pause-offscreen";
 
@@ -19,13 +18,10 @@ export function Portrait() {
     >
       <div className="absolute inset-0 rounded-[12%] border-3 border-ink bg-purple shadow-[7px_7px_0_var(--ink)] before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(#38276b66_1.1px,transparent_1.4px)] before:mask-[linear-gradient(145deg,transparent_35%,black)] before:bg-size-[9px_9px]">
         <div className="absolute inset-x-0 -top-1/4 -bottom-0.5 overflow-hidden rounded-[0_0_12%_12%/0_0_9.6%_9.6%]">
-          <Image
-            src={portrait}
+          <PortraitImage
             alt="Illustrated portrait of Gabriel Miroiu"
             sizes="(max-width: 760px) 440px, 510px"
-            preload
-            fetchPriority="high"
-            decoding="sync"
+            blurClassName="blur-md"
             className="absolute bottom-[-1%] left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2"
           />
         </div>

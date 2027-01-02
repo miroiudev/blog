@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import portrait from "@miroiu.dev/assets/images/portrait.webp";
+import { PortraitImage } from "@miroiu.dev/components/ui/portrait-image";
 import { AUTHOR_NAME } from "@miroiu.dev/constants/site";
 import {
   PublishedDate,
@@ -58,11 +57,11 @@ export function Header({ post }: HeaderProps) {
           className="flex items-center gap-2 text-sm font-[850] decoration-pink decoration-3 underline-offset-4 hover:underline max-[561px]:col-span-full max-[561px]:justify-self-start md:gap-2.75 md:text-base"
         >
           <span className="grid size-9 place-items-end overflow-hidden rounded-full border-2 border-ink bg-yellow shadow-[2px_2px_0_var(--ink)] max-[561px]:absolute max-[561px]:top-1 max-[561px]:left-0 md:size-11.5">
-            <Image
-              src={portrait}
+            <PortraitImage
               alt=""
               sizes="46px"
-              className="h-[96%] w-full object-cover"
+              blurClassName="blur-[2px]"
+              className="col-start-1 row-start-1 h-[96%] w-full object-cover"
             />
           </span>
           {AUTHOR_NAME}
