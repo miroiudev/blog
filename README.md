@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+[![miroiu.dev blog: Notes on code, design, and life](./src/app/opengraph-image.png)](https://www.miroiu.dev)
 
-## Getting Started
+# miroiu.dev
 
-First, run the development server:
+My personal blog and portfolio. The homepage opens straight into the posts, and the other pages cover my [experience](https://www.miroiu.dev/experience), [who I am](https://www.miroiu.dev/about) outside work, and [how to reach me](https://www.miroiu.dev/contact).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Built with Next.js, React, TypeScript, Tailwind CSS, and MDX.
+
+## Run it locally
+
+You need [Bun](https://bun.sh) and Node.js 20.9 or later.
+
+```sh
+bun install
+cp .env.example .env
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The variables in `.env` are required, so set them on your host too.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before pushing, run `bun run lint`, `bun run format:check`, and `bun run build`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Add a post
 
-## Learn More
+Create `content/posts/<slug>.mdx`. The filename becomes the URL: `/post/<slug>`.
 
-To learn more about Next.js, take a look at the following resources:
+```mdx
+---
+title: My new post
+description: Shown in the post header, search results, and RSS.
+topic: Code
+cover: react
+publishedAt: "2027-01-02"
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Write the post here.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `topic` is `Code`, `Design`, or `Life`.
+- `cover` is a key from [`covers.ts`](./src/features/blog/constants/covers.ts). To add one, draw it in `src/features/blog/illustrations/covers` and register it there.
+- `excerpt` (optional) replaces the description on the post card.
+- `updatedAt` (optional) is the date of the last edit.
 
-## Deploy on Vercel
+Reading time, the social image, the sitemap, and the RSS feed are generated from the file. Callouts, figures, named code files, and the other components available in every post are listed in [`mdx-components.tsx`](./src/config/mdx-components.tsx).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+content/posts      Posts in MDX
+src/app            Routes, metadata, sitemap, and RSS
+src/features       Code for each page: about, blog, contact, experience, post
+src/components     Shared UI, MDX components, navigation, and illustrations
+src/styles         Theme, prose, and animations
+```
